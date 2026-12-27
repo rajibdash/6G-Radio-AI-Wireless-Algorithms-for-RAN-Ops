@@ -9,18 +9,7 @@
 
 **Last updated:** 2026-12-27
 
-### How to read the evidence tags
-
-| Tag | Meaning | How far to trust it |
-|---|---|---|
-| **[PDF p.N]** | Stated on page N of the Ericsson talk | One vendor's view, October 2025 |
-| **[READ p.N]** | Value read by eye from a chart on page N | Approximate; do not cite as exact |
-| **[WP p.N]** | Stated on page N of the AI-RAN Alliance whitepaper | A literature survey: its numbers come from other papers, under their own test conditions |
-| **[S1]–[S30]** | External source, listed in [Section 10](#10-references) | See the note beside each source |
-| **[GEN]** | General engineering knowledge | Confirm before citing |
-| **[BASE]** | Claim from the original version of this file with no source found | Do not cite |
-
-### Contents
+### Table Of Contents
 
 1. [Summary and 6G targets](#1-summary-and-6g-targets)
 2. [Core concepts](#2-core-concepts)
