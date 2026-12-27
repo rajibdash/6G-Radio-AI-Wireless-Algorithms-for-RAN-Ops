@@ -647,6 +647,19 @@ Check licenses and current versions before committing to one.
 
 ## 9. Glossary
 
+### Evidence tags
+
+| Tag | Meaning |
+|---|---|
+| **[PDF p.N]** | Page N of the Ericsson talk |
+| **[READ p.N]** | Read by eye from a chart on page N of the talk; approximate |
+| **[WP p.N]** | Page N of the AI-RAN Alliance whitepaper, which summarizes other papers |
+| **[S1]–[S30]** | External source, listed in [Section 10](#10-references) |
+| **[GEN]** | General engineering knowledge; confirm before citing |
+| **[BASE]** | Original claim with no source found; do not cite |
+
+### Terms
+
 | Term | Meaning |
 |---|---|
 | **AI-for-RAN / AI-and-RAN / AI-on-RAN** | AI improving the RAN / AI and RAN sharing infrastructure / AI services running over the RAN |
