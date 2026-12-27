@@ -9,6 +9,13 @@
 
 **Last updated:** 2026-12-27
 
+### Disclaimer
+
+- **Purpose:** these are independent research notes for study and investigation. They are not a standard, a product specification, or engineering, legal or investment advice.
+- **No endorsement:** this is not an official publication of Ericsson, the AI-RAN Alliance, 3GPP, ITU-R or any other organization named here, and none of them has reviewed or endorsed it.
+- **Accuracy:** the content may contain errors or go out of date. Many figures come from simulations, vendor statements or summaries by others, and 6G standardization is still in progress. Check the original source before citing or relying on any figure. The [evidence tags](#evidence-tags) show where each one comes from.
+- **Rights:** the source documents, quoted figures, product names and trademarks belong to their respective owners.
+
 ### Table Of Contents
 
 1. [Summary and 6G targets](#1-summary-and-6g-targets)
@@ -43,14 +50,14 @@ Commercial deployment is generally expected around **2030**. The Release 21 spec
 
 Three kinds of number are often mixed up in 6G literature. This table keeps them apart:
 
-- **3GPP minimum:** what the technology must meet, from TR 38.914 V20.1.0, September 2026 [S2].
-- **ITU-R research target:** the capability ranges in Recommendation M.2160 [S1]. The document itself could not be opened for this update, so check these values before citing them.
-- **Aspirational:** the "6G target" column from the original version of this file. The 1 Tbps, 0.1 ms, 100 bit/s/Hz and 1,000 km/h values trace to early vision papers [S29, S30]. No source was found for 10 Gbit/s per user or 100x energy efficiency [BASE].
+- **3GPP minimum:** what the technology must meet, from TR 38.914 V20.1.0, September 2026 [S2]. The official ITU-R minimums in Report M.2576, November 2026, set the same numeric values [S31]. The aircraft mobility class is 3GPP's own addition.
+- **ITU-R research target:** the capability values in Recommendation M.2160 [S1]. ITU-R gives them as possible examples or ranges, not as requirements.
+- **Aspirational:** the "6G target" column from the original version of this file. The 1 Tbps, 0.1 ms, 100 bit/s/Hz and 1,000 km/h values trace to early vision papers [S29, S30]. The 10 Gbit/s per user and 100x energy efficiency values appear in a 2023 survey of 6G visions [S40]. None of these is a formal requirement.
 
-| KPI | 5G (IMT-2020) minimum [GEN] | 6G 3GPP minimum [S2] | ITU-R research target [S1] | Aspirational |
+| KPI | 5G (IMT-2020) minimum [S44] | 6G minimum, 3GPP and ITU-R [S2, S31] | ITU-R research target [S1] | Aspirational |
 |---|---|---|---|---|
 | Peak data rate (DL / UL) | 20 / 10 Gbit/s | **36 / 18 Gbit/s** | 50, 100 or 200 Gbit/s by scenario | 1 Tbps |
-| Peak spectral efficiency (DL / UL) | 30 / 15 bit/s/Hz | **60 / 30 bit/s/Hz** | Not given as a peak; average 1.5x or 3x of 5G | 100 bit/s/Hz |
+| Peak spectral efficiency (DL / UL) | 30 / 15 bit/s/Hz | **60 / 30 bit/s/Hz** | Not given as a peak; **average** 1.5x or 3x of 5G | 100 bit/s/Hz |
 | User data rate, 5th percentile, dense urban (DL / UL) | 100 / 50 Mbit/s | **300 / 50 Mbit/s** | 300 or 500 Mbit/s | 10 Gbit/s |
 | User-plane latency | 4 ms (eMBB), 1 ms (URLLC) | **4 ms (immersive), 1 ms (HRLLC)** | 0.1–1 ms | 0.1 ms |
 | Control-plane latency | 20 ms | **20 ms** | – | – |
@@ -111,7 +118,7 @@ This distinction largely determines how hard a use case is to deploy.
 | **Where the AI runs** | Entirely in the UE **or** in the network | Split: one part in the UE, a matching part in the base station |
 | **Examples** | Beam prediction, positioning, CSI prediction, DPoD, SRS estimation, sparse-pilot receivers | CSI compression (UE encodes, base station decodes) |
 | **Vendor coordination** | Low, though the other node's behavior can still matter [PDF p.12] | High: both parts must work together across vendors |
-| **3GPP status** | Specified in Release 19 | Release 20 work, targeted for the end of 2026 [PDF p.4] |
+| **3GPP status** | Specified in Release 19 | Release 20 work, core part due March 2027 [S33] |
 
 ### 2.3 Training a two-sided model
 
@@ -273,7 +280,7 @@ About 95% of a mobile radio network product's life-cycle emissions occur during 
 
 ### 3.8 Source check of the original figures
 
-Every figure that was marked [BASE] in Sections 1, 3, 5 and 6 was searched for in December 2026. "Not found" means the search failed, not that the claim is proven false.
+Every figure that was marked [BASE] in Sections 1, 3, 5 and 6 was searched for in December 2026, and the ones without a source were searched for a second time. "Not found" means the search failed, not that the claim is proven false.
 
 **Verdicts:** ✅ supported · 🟡 partly supported, or true only under narrower conditions · ❌ wrong as written · ⚪ no source found
 
@@ -281,22 +288,22 @@ Every figure that was marked [BASE] in Sections 1, 3, 5 and 6 was searched for i
 |---|---|---|
 | Up to 100% of DMRS removed | 🟡 | Shown in simulation only [S15] |
 | 10–20% better spectral efficiency without pilots | 🟡 | 4–8% from removing pilots; 18% or more only if the cyclic prefix goes too [S15, S16] |
-| 25% better SINR with amplifier distortion | ⚪ | Different measure found: 19% more link range [S17] |
+| 25% better SINR with amplifier distortion | ⚪ | Not found in two searches. Different measure found: 19% more link range [S17] |
 | 70–85% less CSI feedback | 🟡 | 8–79% across companies; one outlier near 83% [S10] |
-| Over 90% cosine similarity | ⚪ | Not found at that compression level |
+| Over 90% cosine similarity | 🟡 | With 75% compression: 0.99 indoor, 0.91 outdoor. With 94%: 0.93 indoor but only 0.79 outdoor. Simulated, and measured against uncompressed CSI, not against today's codebooks [S37] |
 | 0.5–1.5 dB from learned waveforms | 🟡 | 0.3 dB to 2.5 dB, depending on phase noise and what is learned [S18, S19] |
 | 10 cm to sub-meter positioning | 🟡 | Below 0.4 m and 1 m in 3GPP results [S10]; about 0.06 m read from the Ericsson chart [READ p.5]. All simulated |
 | 70% less beam-sweeping overhead | ✅ | 75% fewer beams measured, with some loss of accuracy [S10] |
-| 70% less initial access latency | ⚪ | Not found |
-| 8.9 bit/s/Hz multi-cell average | ⚪ | Not found |
-| Sub-millisecond beam recovery | ⚪ | Not found |
+| 70% less initial access latency | 🟡 | A simulation swept 6–7 of 24 beams (about 70–75% fewer) with near-100% accuracy in line of sight. Sweeping dominates access time, but no total latency figure is given [S38] |
+| 8.9 bit/s/Hz multi-cell average | ⚪ | Not found in two searches |
+| Sub-millisecond beam recovery | ⚪ | Not found in two searches |
 | 35% lower URLLC/XR latency | 🟡 | 25.6% on average, up to 33.6%, but for ordinary apps rather than URLLC [S14] |
-| 0.9–1.4 ms RAN loop | ⚪ | Not found. The field trial averages were 14.5–32 ms [S14] |
+| 0.9–1.4 ms RAN loop | ⚪ | Not found in two searches. Different measures found: 14.5–32 ms average air-interface latency in a field trial [S14], and under 0.45 ms for a control loop inside the base station [S41] |
 | 20–30% better cell-edge throughput | 🟡 | 1.3x in early vendor results [S27] |
 | RIS coverage from 70% to over 99% | 🟡 | 77% to 95%, and 46% to 95%, in simulation [S21] |
-| RIS giving 2x–3x spectral efficiency | ⚪ | Not found |
+| RIS giving 2x–3x spectral efficiency | 🟡 | One field trial raised the throughput of two users to 3.5x and 4.6x. That is throughput with several surfaces, not a network-wide spectral efficiency gain [S39] |
 | Over 50% fewer handover failures and ping-pongs | 🟡 | True in some simulations, not in general [S12, S22, S23] |
-| The same at 1,000 km/h | ⚪ | Not found |
+| The same at 1,000 km/h | ⚪ | Not found in two searches |
 | 27% average energy saving | ✅ | 26.6% in a field trial, of which AI added about 5 points [S14] |
 | About 80% saving at low load | 🟡 | Up to 84.8%, from sending common signals less often. This is **not** an AI gain [S11] |
 | SSB period up to 160 ms | ✅ | Already the maximum in 5G, so not new. Longer periods increase access delay [S11] |
@@ -306,7 +313,7 @@ Every figure that was marked [BASE] in Sections 1, 3, 5 and 6 was searched for i
 | 36 Gbit/s, under 10 ms, 20 carriers **on FR2** | ❌ | The demo is real, but it used **FR1**: 20 cells of 100 MHz [S24] |
 | 1 Tbps peak, 0.1 ms latency | 🟡 | Samsung's 2020 vision [S29], not an IMT-2030 target |
 | 100 bit/s/Hz, 1,000 km/h | 🟡 | A 2019 paper that calls its own table speculative [S30] |
-| 10 Gbit/s per user, 100x energy efficiency | ⚪ | Not found |
+| 10 Gbit/s per user, 100x energy efficiency | 🟡 | Listed as 6G expectations in a 2023 survey [S40]; a second survey also cites 1–10 Gbit/s per user as typical [S32]. Not formal requirements |
 
 ---
 
@@ -386,7 +393,7 @@ More than 30 new use cases were proposed. These are the 13 most popular from the
 | **AI receiver** | Sparse orthogonal pilots · superimposed pilots · pilotless transmission · AI-based constellation |
 | **Close to hardware** | Digital post-distortion · UE-predicted panel/port turn-off |
 
-The talk describes the industry as "scattered" in both ambition and preferred functions, so this list shows interest rather than decisions.
+The talk describes the industry as "scattered" in both ambition and preferred functions, so this list shows interest rather than decisions. [Section 5.6](#56-candidate-6g-ai-use-cases-december-2026) has the newer list from the 3GPP record.
 
 ### 4.9 Results reported in the literature
 
@@ -417,27 +424,27 @@ Paper keys refer to the whitepaper's reference list (pages 64–99). Cite the or
 3GPP standardizes wireless AI across two paradigms: **"AI for Network"** (optimizing RAN/Core operations) and **"Network for AI"** (optimizing transport/compute for distributed AI workloads).
 
 ### 5.1 Release 19 (5G-Advanced — Frozen/Completed Stage 2–3 in 2025–2026)
-* **`NR_AIML_air` (WI 1020093 / RP-240774):** Standardizes normative signaling and Lifecycle Management (LCM) frameworks for **one-sided AI/ML models** (residing exclusively at either the UE or gNB) across three primary L1 use cases:
+* **`NR_AIML_air` (WI 1020093, first approved as RP-234039, latest description RP-252930):** Standardizes normative signaling and Lifecycle Management (LCM) frameworks for **one-sided AI/ML models** (residing exclusively at either the UE or gNB) across three primary L1 use cases [S33, S42]:
   1. Spatial-domain and temporal-domain beam management.
   2. AI-assisted positioning accuracy enhancements.
   3. Temporal CSI prediction.
-* **`NR_AIML_NGRAN_enh` (WI 1050124 / RP-240323):** Specifies RAN3 signaling over Xn and F1 interfaces for:
+* **`NR_AIML_NGRAN_enh` (WI 1050124, latest description RP-251245):** Specifies RAN3 signaling over the existing NG-RAN interfaces [S33, S42]. *(Corrected: RP-240323, cited here earlier, describes the preceding study, item 1020083.)* It covers:
   * AI/ML-assisted **Network Slicing** (predicted slice-level load and per-slice UE performance feedback).
   * **Coverage and Capacity Optimization (CCO)** (exchanging predicted future CCO states across gNB-DU and gNB-CU).
   * **Split Architecture & NR-DC Mobility** (continuous Minimization of Drive Tests [MDT] collection across RRC states).
-* **`AIML_MT_Ph2` (1000030):** Enhances direct device-to-device (D2D) and network model transfer (supporting up to **1.5 Gbps** at **10 ms** latency for splitting a model between factory robots [S13]).
+* **`AIML_MT_Ph2` (WI 1000030, completed December 2023) [S33]:** Enhances direct device-to-device (D2D) and network model transfer (supporting up to **1.5 Gbps** at **10 ms** latency for splitting a model between factory robots [S13]).
 
 ### 5.2 Release 20 (5G-Advanced Completion & 6G Study Phase — 2025–2027)
-* **`RP-251870` (AI/ML for NR Air Interface Enhancements):** Moves from one-sided to **two-sided AI/ML models** (matched encoder-decoder neural networks split across UE and gNB) for spatial/frequency CSI compression, including model ID pairing, activation, deactivation, switching, and fallback signaling.
-* **`RP-251868` (Study on AI/ML for NG-RAN Phase 3):** Extends RAN3/E2/O1 interfaces for multi-vendor AI model interoperability and agentic RAN coordination.
-* **Foundational 6G Study Items (Active 2025–2026):**
-  * **`FS_6G_RAN_Scen_Req` (RP-243327):** Master RAN study defining 6G deployment scenarios (dense urban FR3, extreme rural NTN) and KPIs aligned with IMT-2030.
+* **`NR_AIML_air_Ph2` (WI 1080085, first RP-251870, latest RP-262948):** Moves from one-sided to **two-sided AI/ML models** (matched encoder-decoder neural networks split across UE and gNB) for spatial/frequency CSI compression, including model pairing by ID, activation, deactivation, switching, fallback and inter-vendor training collaboration. RAN1 reports its part complete. The core specification is 85% complete and due in March 2027, and performance requirements in September 2027 [S33, S42].
+* **`NR_AIML_NGRAN_Ph3` (study RP-251868, then work item RP-260773):** Specifies AI-based mobility over the existing NG-RAN interfaces: predicting a UE's path across several gNBs, and lower-layer triggered mobility (LTM) within and between central units. It has no UE impact [S33, S42]. *(Corrected: an earlier version described this as E2/O1 interoperability and agentic RAN coordination, which the documents do not mention.)*
+* **Foundational 6G Study Items (2025 to mid-2027):**
+  * **`FS_6G_RAN_Scen_Req` (first RP-243327, latest RP-251395; completed June 2026 [S33]):** Master RAN study defining 6G deployment scenarios (dense urban FR3, extreme rural NTN) and KPIs aligned with IMT-2030.
   * **`TR 38.914`:** *Study on 6G Scenarios and Requirements*, the output of the study item above. It holds the deployment scenarios and the KPI minimums listed in [Section 1.2](#12-what-6g-is-required-to-do-kpi-minimums) [S2]. *(Corrected: an earlier version of this file described it as a channel-model report.)*
   * **`TR 38.901`:** The channel-model report. Its Release 19 update validated and extended the models for **7–24 GHz**, adding for example a suburban macro scenario [S3].
-  * **`FS_6G_Radio` (RP-251881 / WG RAN1):** Evaluates 6G waveforms (OTFS, filtered OFDM), full-duplex operation, and AI-native air interface primitives.
+  * **`FS_6G_Radio` (first RP-251881, latest RP-261559; due June 2027):** Studies the 6G radio: OFDM-based waveforms with 5G as the benchmark, modulation, channel coding, MIMO, duplexing, initial access, sensing and AI/ML. The 6G system must also be able to work without AI/ML [S33, S43]. *(Corrected: an earlier version named OTFS and filtered OFDM as candidates. The study description and RAN1's collected agreements do not mention OTFS.)*
 
 ### 5.3 Release 21 (First Normative 6G Specifications — 2027–Early 2029)
-* Translates Release 20 6G Study Items into normative Stage 1–3 specifications, embedding AI-native physical/MAC procedures and ISAC natively into the 6G protocol stack.
+* Expected to turn the Release 20 6G studies into normative Stage 1–3 specifications. The scope is not settled, but both AI/ML and sensing (ISAC) are part of those studies [S43].
 
 ### 5.4 Timeline
 
@@ -445,7 +452,7 @@ Paper keys refer to the whitepaper's reference list (pages 64–99). Cite the or
 |---|---|---|
 | Mid 2022 | 3GPP starts the AI/ML air-interface study: beam management, positioning, CSI feedback, LCM | [PDF p.4] |
 | 2024–2025 | Specification of the one-sided use cases (Release 19) | [PDF p.4] |
-| 2025–2026 | Specification of two-sided CSI compression (Release 20), targeted for the end of 2026 | [PDF p.4] |
+| 2025–2026 | Specification of two-sided CSI compression (Release 20), targeted for the end of 2026 | [PDF p.4]; the work plan now shows March 2027 for the core part [S33] |
 | August 2025 | 6G air-interface work begins | [PDF p.7] |
 | June 2026 | Release 21 schedule and the TR 38.914 study approved | [S4] |
 | March 2027 | Release 21 package approval and Stage 1 freeze | [S4] |
@@ -458,10 +465,42 @@ Dates after December 2026 are plans.
 ### 5.5 Status notes from 2026
 
 - **CSI compression:** at RAN1 #125 (May 2026), agreements covered quantization, data collection and inter-vendor training collaboration. Some details, including latent message formats, were proposed for completion at RAN1 #126 [S7].
-- **Sparse DMRS:** several companies submitted proposals to RAN1 #125 supporting it for 6G [S7]. No final decision was found.
+- **Sparse DMRS:** several companies submitted proposals to RAN1 #125 supporting it for 6G [S7]. As of December 2026, RAN1 is still collecting results for AI-based DMRS reduction in both uplink and downlink, separately from the basic DMRS design [S34].
 - **One-sided models:** RAN4 has identified no general interoperability issue so far, and handles interoperability and monitoring per use case [S6].
 - **Why two-sided models are hard:** the trained model itself defines the air interface, unlike a traditional written specification, and its parts sit in products from different companies [WP p.18].
-- **Not found:** a confirmed final list of 6G AI use cases. Check the latest RAN1 and RAN plenary reports.
+- **6G AI use cases:** no final list exists yet. The study is 73% complete (88% in RAN1), is due in June 2027, and still lists "study the details of identified AI/ML use cases" as open [S34]. Section 5.6 shows the candidates.
+
+### 5.6 Candidate 6G AI use cases (December 2026)
+
+These are under **study**, not selected. RAN1 grouped its proposals into 17 categories by February 2026 [S35]. "Sources" is the number of companies that gave early simulation results for the category.
+
+| RAN1 category | Sources | Notes |
+|---|---|---|
+| CSI-RS overhead reduction and CSI prediction | 24 | Prediction across frequency, space, time, carriers and beams |
+| Low-overhead DMRS with an AI receiver | 23 | Sparse, superimposed and pilot-free options |
+| CSI compression and feedback | 13 | Joint source and channel coding, with or without modulation; downloadable codebook; fusion with SRS |
+| Beam management extensions | 13 | Across cells and frequencies, and during initial access |
+| Modulation and demodulation | 6 | Learned constellations; joint modulation and precoding |
+| Non-linearity handling | 5 | Now led by RAN4 |
+| SRS | 5 | Low-overhead SRS; the power-imbalance part is led by RAN4 |
+| Uplink precoder indication | 5 | – |
+| Waveform for lower PAPR | 3 | – |
+| Random access | 3 | Early contention resolution; low-PAPR sequences |
+| Site-specific learning with a digital twin | 3 | – |
+| HARQ-ACK feedback | 2 | – |
+| Downlink control (PDCCH) | 2 | Aided decoding; lossless compression |
+| Power control | 2 | Path-loss prediction |
+| Digital twin construction | 1 | Linked to sensing |
+| Positioning | 1 | – |
+| Serving AI traffic (such as tokens) | 8 | Network support for AI services, not AI in the radio |
+
+**Other working groups:**
+
+- **RAN2:** first priority is predicting measurements and measurement events for mobility. Radio link failure and timing advance prediction come second [S36].
+- **RAN3:** network energy saving and mobility optimization, among other candidates [S36].
+- **RAN4:** digital post-distortion at the network first, then pre-distortion at the UE; and measurement prediction for radio resource management [S36]. For SRS power-imbalance compensation, RAN4 found the gain "not well justified" and agreed to drop it unless a better case was shown [S34]. The outcome was not found.
+
+**What this means for research:** early company interest is highest in reducing CSI-RS and DMRS overhead. In March 2026 several companies also asked to give two-sided models lower priority [S36], which supports starting with one-sided models.
 
 ---
 
@@ -638,10 +677,19 @@ Check licenses and current versions before committing to one.
 
 ### 8.5 What still needs verification
 
-1. The figures marked ⚪ in [Section 3.8](#38-source-check-of-the-original-figures). Do not cite them unless you find a source.
-2. ITU-R values in Section 1.2, against M.2160 and the newer minimum-requirements report, M.2576, which a search summary lists as approved in November 2026.
-3. The work-item descriptions in Sections 5.1 and 5.2, against the 3GPP portal. Search results matched work item 1020093 and documents RP-240774 and RP-240323; the numbers 1050124 and 1000030 were not confirmed.
-4. The current 6G AI use-case list, against the latest RAN1 reports.
+**Checked in December 2026**
+
+| Item | Result |
+|---|---|
+| Work items 1020093, 1050124 and 1000030 | Confirmed on the 3GPP portal. One document number and the descriptions of two other items were wrong and are corrected in Sections 5.1 and 5.2 |
+| 6G AI use-case list | No final list exists. Candidates are in [Section 5.6](#56-candidate-6g-ai-use-cases-december-2026) |
+| ITU-R values | Confirmed directly in M.2160 [S1], M.2576 [S31] and, for 5G, M.2410 [S44] |
+| Figures without a source | 4 of 9 now have partial support; 5 are still not found ([Section 3.8](#38-source-check-of-the-original-figures)) |
+
+**Still open**
+
+1. The five figures marked ⚪ in Section 3.8. Two searches found nothing, so do not cite them.
+2. The 6G AI use-case selection. Check again when the 6G Radio study ends, planned for June 2027.
 
 ---
 
@@ -654,7 +702,7 @@ Check licenses and current versions before committing to one.
 | **[PDF p.N]** | Page N of the Ericsson talk |
 | **[READ p.N]** | Read by eye from a chart on page N of the talk; approximate |
 | **[WP p.N]** | Page N of the AI-RAN Alliance whitepaper, which summarizes other papers |
-| **[S1]–[S30]** | External source, listed in [Section 10](#10-references) |
+| **[S1]–[S44]** | External source, listed in [Section 10](#10-references) |
 | **[GEN]** | General engineering knowledge; confirm before citing |
 | **[BASE]** | Original claim with no source found; do not cite |
 
@@ -702,7 +750,7 @@ Check licenses and current versions before committing to one.
 
 | Tag | Source | Note |
 |---|---|---|
-| **[S1]** | [ITU-R M.2160-0, IMT-2030 framework](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.2160-0-202311-I!!PDF-E.pdf), November 2023 | Could not be opened; values come from search summaries and general knowledge |
+| **[S1]** | [ITU-R M.2160-0, IMT-2030 framework](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.2160-0-202311-I!!PDF-E.pdf), November 2023 | Capability values read directly |
 | **[S2]** | [3GPP TR 38.914 V20.1.0](https://www.3gpp.org/ftp/specs/PDF/2026-09/Rel-20/38_series/38914-k10.pdf), September 2026 | Read directly; a study report, not a final specification |
 | **[S3]** | [Overview of the Release 19 channel-modeling study](https://arxiv.org/abs/2507.19266) | Search summary only |
 | **[S4]** | [6G Futures: 3GPP Release 21 dates](https://6gfutures.substack.com/p/3gpp-puts-an-official-release-date), June 2026 | Newsletter; dates agree with several other sites |
@@ -732,6 +780,20 @@ Check licenses and current versions before committing to one.
 | **[S28]** | [Nokia: Extreme massive MIMO white paper](https://www.nokia.com/asset/i/210786) | Read directly; vendor simulation |
 | **[S29]** | [Samsung 6G vision, 2020](https://news.samsung.com/uk/samsungs-6g-white-paper-lays-out-the-companys-vision-for-the-next-generation-of-communications-technology) | Read directly; vision paper announcement |
 | **[S30]** | [A Speculative Study on 6G](https://arxiv.org/abs/1902.06700), 2019 | Read directly; speculative by its own description |
+| **[S31]** | [ITU-R Report M.2576-0, IMT-2030 minimum technical requirements](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2576-2026-PDF-E.pdf), 2026 | Requirements read directly |
+| **[S32]** | [6G: The Intelligent Network of Everything](https://arxiv.org/abs/2407.09398), 2024 | Relevant sections read; a survey. It labels the M.2160 spectral efficiency target as peak, but M.2160 defines it as average |
+| **[S33]** | [3GPP work plan, 22 December 2026](https://www.3gpp.org/ftp/Information/WORK_PLAN/), and portal pages for items [1020093](https://portal.3gpp.org/desktopmodules/WorkItem/WorkItemDetails.aspx?workitemId=1020093), [1050124](https://portal.3gpp.org/desktopmodules/WorkItem/WorkItemDetails.aspx?workitemId=1050124) and [1000030](https://portal.3gpp.org/desktopmodules/WorkItem/WorkItemDetails.aspx?workitemId=1000030) | Read directly |
+| **[S34]** | [RP-262618, status report for the 6G Radio study](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_114/Docs/RP-262618.zip), December 2026 | Relevant parts read, including the attached RAN1 and RAN4 agreements |
+| **[S35]** | [R1-2600986, observations and agreements for AI/ML in the 6G interface](https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/TSGR1_124/Docs/R1-2600986.zip), February 2026 | Relevant parts read; early company simulations |
+| **[S36]** | [RP-260747, moderator's summary of 6G AI/ML use cases](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_111/Docs/RP-260747.zip), March 2026 | Relevant parts read; records company views, not decisions |
+| **[S37]** | [Deep Learning for Massive MIMO CSI Feedback (CsiNet)](https://arxiv.org/abs/1712.08919), 2017 | Results tables read; simulation |
+| **[S38]** | [Deep Learning for Fast and Reliable Initial Access (DeepIA)](https://arxiv.org/abs/2101.01847), 2021 | Result passages read; simulation |
+| **[S39]** | [Intelligent Reflecting Surfaces: Deployment, Key Solutions and Field Trials](https://arxiv.org/abs/2501.08576), 2025 | Field-trial passage read; two users in one trial |
+| **[S40]** | [On the Road to 6G](https://arxiv.org/abs/2302.14536), 2023 | KPI table read; a survey repeating other papers' expectations |
+| **[S41]** | [dApps: Enabling Real-Time AI-Based Open RAN Control](https://arxiv.org/abs/2501.16502), 2025 | Result passages read; research prototype |
+| **[S42]** | 3GPP work-item descriptions [RP-252930](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_109/Docs/RP-252930.zip), [RP-251245](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_108/Docs/RP-251245.zip), [RP-262948](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_114/Docs/RP-262948.zip), [RP-260773](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_111/Docs/RP-260773.zip) and study [RP-240323](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_103/Docs/RP-240323.zip) | Objectives read directly |
+| **[S43]** | [RP-261559, study description for 6G Radio](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_112/Docs/RP-261559.zip), June 2026 | Objectives read directly |
+| **[S44]** | [ITU-R Report M.2410-0, IMT-2020 minimum technical requirements](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2410-2017-PDF-E.pdf), 2017 | Requirements read directly |
 
 ### References listed in the Ericsson talk [PDF p.20]
 
