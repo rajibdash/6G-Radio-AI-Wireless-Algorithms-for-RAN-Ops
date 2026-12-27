@@ -16,9 +16,9 @@
 | **[PDF p.N]** | Stated on page N of the Ericsson talk | One vendor's view, October 2025 |
 | **[READ p.N]** | Value read by eye from a chart on page N | Approximate; do not cite as exact |
 | **[WP p.N]** | Stated on page N of the AI-RAN Alliance whitepaper | A literature survey: its numbers come from other papers, under their own test conditions |
-| **[S1]–[S9]** | External source, listed in [Section 10](#10-references) | See the note beside each source |
+| **[S1]–[S30]** | External source, listed in [Section 10](#10-references) | See the note beside each source |
 | **[GEN]** | General engineering knowledge | Confirm before citing |
-| **[BASE]** | Claim from the original version of this file, no source attached | Hypothesis until sourced |
+| **[BASE]** | Claim from the original version of this file with no source found | Do not cite |
 
 ### Contents
 
@@ -45,7 +45,8 @@
 4. **One-sided models are the practical starting point.** Models split between UE and base station are much harder to standardize [PDF p.4, p.18].
 5. **Real data matters more than simulated data.** An SRS model trained on synthetic data lost most of its advantage when tested on real measurements [PDF p.14].
 6. **RAN operations is a strong area for AI research.** Published work covers traffic steering, fault prediction, slicing and energy saving, but independently built AI apps can conflict with each other and destabilize the network [WP p.44–49, p.57–58].
-7. **The formal 6G minimums are far below the popular "1 Tbps" figures** (next section).
+7. **Most of the original impact figures were too optimistic or could not be traced.** A source check found support for some, narrower results for others, and nothing for the rest ([Section 3.8](#38-source-check-of-the-original-figures)).
+8. **The formal 6G minimums are far below the popular "1 Tbps" figures** (next section).
 
 Commercial deployment is generally expected around **2030**. The Release 21 specifications are scheduled for completion in **March 2029** [S4].
 
@@ -55,9 +56,9 @@ Three kinds of number are often mixed up in 6G literature. This table keeps them
 
 - **3GPP minimum:** what the technology must meet, from TR 38.914 V20.1.0, September 2026 [S2].
 - **ITU-R research target:** the capability ranges in Recommendation M.2160 [S1]. The document itself could not be opened for this update, so check these values before citing them.
-- **Aspirational:** the "6G target" column from the original version of this file [BASE].
+- **Aspirational:** the "6G target" column from the original version of this file. The 1 Tbps, 0.1 ms, 100 bit/s/Hz and 1,000 km/h values trace to early vision papers [S29, S30]. No source was found for 10 Gbit/s per user or 100x energy efficiency [BASE].
 
-| KPI | 5G (IMT-2020) minimum [GEN] | 6G 3GPP minimum [S2] | ITU-R research target [S1] | Aspirational [BASE] |
+| KPI | 5G (IMT-2020) minimum [GEN] | 6G 3GPP minimum [S2] | ITU-R research target [S1] | Aspirational |
 |---|---|---|---|---|
 | Peak data rate (DL / UL) | 20 / 10 Gbit/s | **36 / 18 Gbit/s** | 50, 100 or 200 Gbit/s by scenario | 1 Tbps |
 | Peak spectral efficiency (DL / UL) | 30 / 15 bit/s/Hz | **60 / 30 bit/s/Hz** | Not given as a peak; average 1.5x or 3x of 5G | 100 bit/s/Hz |
@@ -88,7 +89,7 @@ Three kinds of number are often mixed up in 6G literature. This table keeps them
 | Reliability | Predictive handover, model-drift fallback |
 | Mobility | Channel-aging prediction, satellite tracking |
 
-**What this means for research**
+**What does this mean for research**
 
 - Latency, connection density and reliability minimums are the **same as 5G**. The formal increases are in spectral efficiency, data rate, bandwidth and positioning, plus the new sensing and AI capabilities.
 - The 36 Gbit/s peak is simply 60 bit/s/Hz over an assumed 600 MHz [S2].
@@ -148,30 +149,30 @@ There are three ways to handle changing conditions: **generalize** (one model fo
 
 ## 3. Layer-by-Layer AI Wireless Algorithms
 
-> **Evidence status: methods supported, figures [BASE].** The AI-RAN Alliance whitepaper supports most of the *methods* in Sections 3.1–3.3. **None of the "Quantitative Impact" figures appear in it**, so treat those as hypotheses to check, not results to cite. [Section 3.4](#34-what-the-whitepaper-supports) gives the item-by-item check, and Section 4 has sourced results.
+> **Evidence status: checked December 2026.** Each original "Quantitative Impact" line in Sections 3.1–3.3 has been replaced with evidence from a named source. [Section 3.8](#38-source-check-of-the-original-figures) lists every original figure with its verdict. The descriptions of architectures and mechanisms are from the original file; [Section 3.4](#34-what-the-whitepaper-supports) shows which ones the whitepaper supports.
 
 ### 3.1 Physical Layer (Layer 1) — Sub-Millisecond Control Loops (< 1 ms)
-Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7–15 GHz cm-wave)** with channel bandwidths up to **400 MHz** and **Giga-MIMO arrays (up to 1,024 antenna elements)**:
+Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7–15 GHz cm-wave)** with channel bandwidths up to **400 MHz** and **Giga-MIMO arrays (up to 1,024 antenna elements)**. Nokia describes the same bandwidth and array size as a 6G direction, not a deployed product [S28]:
 
 1. **Neural Receivers & Joint Demappers**
    * **Architectures:** Deep Convolutional Neural Networks (CNNs), ResNets, and Graph Neural Networks (GNNs).
    * **Mechanism:** Replaces sequential Discrete Fourier Transform (DFT), channel estimation, MIMO equalization, and soft-bit Log-Likelihood Ratio (LLR) demapping with a single unified neural network operating directly on raw frequency-domain I/Q samples.
-   * **Quantitative Impact:** Eliminates up to **100% of Demodulation Reference Signals (DMRS)** in high-SNR/moderate-mobility regimes, boosting net spectral efficiency by **10–20%** and improving Signal-to-Interference-plus-Noise Ratio (SINR) by up to **25%** under non-linear power amplifier distortion.
+   * **Sourced evidence:** In simulation, removing all orthogonal pilots gave **4–8%** more throughput than a neural receiver that keeps them. Removing the cyclic prefix as well gave **at least 18%** over a conventional pilot-based system [S15, S16]. With a distorting power amplifier, a neural receiver extended link range by **19%** in an example link budget [S17].
 
 2. **Two-Sided CSI Compression & Temporal Prediction**
    * **Architectures:** Split Autoencoders (Encoder at User Equipment [UE], Decoder at gNB) paired with Attention/Transformer or Recurrent (GRU/LSTM) predictors.
    * **Mechanism:** Compresses high-dimensional spatial-frequency Channel State Information (CSI) matrices (spanning hundreds of antenna ports and subcarriers) into compact latent vectors over the uplink control channel, while predicting channel states multiple slots ahead to counter high-speed Doppler "channel aging."
-   * **Quantitative Impact:** Reduces CSI feedback overhead by **70–85%** while maintaining >90% cosine similarity, preventing throughput collapse at vehicular/high-speed rail velocities (350–1,000 km/h).
+   * **Sourced evidence:** Against the Release 16 Type II codebook, companies reported **8–79%** less CSI feedback across ranks 1, 2 and 4, a very wide range. Mean throughput gains were mostly single-digit at low and medium load [S10]. Samsung reported **34.7%** higher downlink throughput in an over-the-air test at 7 GHz [S20].
 
 3. **Learned Waveforms & Geometric/Probabilistic Constellation Shaping**
    * **Architectures:** End-to-End Autoencoders (e.g., DeepSig/NVIDIA learned air interface implementations) trained with differentiable channel models and online fine-tuning.
    * **Mechanism:** Replaces standard rectangular Quadrature Amplitude Modulation (QAM) and fixed CP-OFDM/OTFS parameters with custom, hardware-aware constellations tailored to site-specific phase noise, clipping, and FR3/sub-THz propagation physics.
-   * **Quantitative Impact:** Gains **0.5 to 1.5 dB** in link budget efficiency and enables adaptive peak-to-average power ratio (PAPR) reduction without explicit clipping filters.
+   * **Sourced evidence:** For sub-THz links with phase noise, a learned constellation gained **0.3 dB** over 64-QAM, with 0.3 dB lower PAPR [S18]. Also learning the pulse-shaping filter gave **up to 2.5 dB** under strong phase noise [S19].
 
 4. **AI-Enhanced Positioning & ISAC (Integrated Sensing and Communication)**
    * **Architectures:** Multimodal Deep Neural Networks (fusing RF Channel Impulse Response [CIR] delay-Doppler profiles with radar reflections).
    * **Mechanism:** Uses the RAN base station as a monostatic/bistatic radar sensor. Neural networks distinguish Non-Line-of-Sight (NLOS) multipath reflections from physical obstacles.
-   * **Quantitative Impact:** Achieves **10 cm to sub-meter localization accuracy** in dense indoor/urban NLOS environments and triggers proactive blockage mitigation before high-frequency beams drop.
+   * **Sourced evidence:** In simulated indoor factories, 90% of errors were **below 0.4 m** (40% clutter) and **below 1 m** (60% clutter), against more than 9 m and 15 m for conventional methods [S10]. The model was trained and tested in the same setting; see Section 4.2 for the drop in a new one.
 
 ---
 
@@ -180,17 +181,17 @@ Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7�
 1. **Spatial-Temporal Beam Management & Blockage Prediction**
    * **Architectures:** Transformer/Self-Attention models and Spatio-Temporal Graph Convolutional Networks (ST-GCNs).
    * **Mechanism:** Ingests historical Reference Signal Received Power (RSRP) trajectories, UE inertial/location telemetry, and ISAC environmental maps to predict the optimal narrow pencil beam without exhaustive beam sweeping.
-   * **Quantitative Impact:** Cuts beam-sweeping overhead and initial access latency by up to **70%** (achieving ~8.9 bps/Hz average spectral efficiency in multi-cell evaluations) and reduces beam failure recovery time from tens of milliseconds to sub-millisecond proactive switching.
+   * **Sourced evidence:** Measuring only **1/4** of the beams, most companies reported 70–90% or better accuracy in picking the best beam, against about 25% without AI. With **1/8** of the beams, results ranged from about 50% to over 80% [S10].
 
 2. **Massive MU-MIMO User Pairing & QoE-Aware Scheduling**
    * **Architectures:** Deep Reinforcement Learning (PPO, SAC) and GNNs.
    * **Mechanism:** Evaluates spatial orthogonality across **64+ spatial MIMO layers** in real time, grouping compatible UEs onto identical time-frequency Resource Blocks (RBs) while balancing heterogeneous 6G traffic SLAs (e.g., 0.1–1 ms URLLC/XR streams vs. best-effort eMBB).
-   * **Quantitative Impact:** Decreases URLLC/XR air-interface latency by **35%** (down to **0.9–1.4 ms** end-to-end RAN loop) and increases cell-edge user throughput by **20–30%**.
+   * **Sourced evidence:** In a China Mobile field trial, AI service recognition and scheduling cut average air-interface latency by **25.6%** for short video (43.0 to 32.0 ms), and by up to **33.6%** in poor coverage [S14]. NVIDIA reported **1.3x** cell-edge throughput from AI link adaptation combined with user pairing, as an early engineering result [S27].
 
 3. **Reconfigurable Intelligent Surface (RIS) & Distributed MIMO (D-MIMO) Control**
    * **Architectures:** Physics-Informed Neural Networks (PINNs), Unsupervised Deep Unfolding networks, and Multi-Agent Reinforcement Learning (MARL).
    * **Mechanism:** Computes near-instantaneous phase-shift matrices for passive/active RIS metamaterial panels and coordinates coherent joint transmission across cell-free Distributed MIMO Transmission Reception Points (TRPs).
-   * **Quantitative Impact:** Eliminates cell-edge dead zones, improving coverage uniformity from **70% to >99%** and boosting NLOS spectral efficiency by **2x–3x** without adding active RF power amplifiers.
+   * **Sourced evidence:** In simulation, RIS raised cell-edge coverage from **77% to 95%** at 3.5 GHz and from **46% to 95%** at 28 GHz. This took roughly 8–20 surfaces per base station and did not depend on AI [S21].
 
 4. **Multi-RAT Spectrum Sharing (MRSS) & Dynamic Interference Coordination**
    * **Architectures:** Multi-Agent Deep Q-Networks (MADQN) and Contextual Bandits.
@@ -203,18 +204,20 @@ Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7�
 1. **Predictive Mobility & NTN/Terrestrial Handover**
    * **Architectures:** Spatio-Temporal Transformers and Graph Attention Networks (GATs) deployed as Near-RT RIC xApps.
    * **Mechanism:** Forecasts UE trajectories across terrestrial dense cells and Low Earth Orbit (LEO) Non-Terrestrial Network (NTN) satellites (accounting for predictable satellite ephemeris + dynamic UE motion) to execute Conditional Handovers (CHO).
-   * **Quantitative Impact:** Reduces handover failure rates and ping-pong signaling by **>50%** at velocities up to **1,000 km/h**.
+   * **Sourced evidence:** A 3GPP study found lower handover failure rates in most cases, but company results ranged from large improvements to slightly worse [S12]. Separate simulations reported **13–46%** fewer handovers [S22], and a ping-pong rate falling from **86% to 33%** in one small scenario [S23]. No source covered 1,000 km/h.
 
 2. **Zero-Touch Energy-Saving & Micro-Sleep Orchestration**
    * **Architectures:** Multi-Objective DRL and Time-Series Foundation Models deployed as Non-RT RIC rApps.
    * **Mechanism:** Predicts traffic lulls at millisecond-to-minute granularity to deactivate individual MIMO antenna elements, RF chains, carriers, or entire Radio Units (RUs), and extends Synchronization Signal Block (SSB) periodicity up to **160 ms**.
-   * **Quantitative Impact:** Delivers **27% average energy savings** in active heterogeneous networks and up to **~80% node energy reduction** during low-load periods while strictly honoring latency SLAs.
+   * **Sourced evidence:** A China Mobile field trial reported **26.6%** energy saving with AI and **34.2%** with a more advanced version, against no energy saving. Non-AI methods already saved 21.3%, so **AI itself added about 5–13 percentage points** [S14].
 
 3. **Federated Learning (FL) & Model Lifecycle Management (LCM)**
    * **Architectures:** Decentralized Federated Averaging (FedAvg/FedProx) paired with Statistical Drift Detectors (KL-divergence / Wasserstein distance monitors).
    * **Mechanism:** Trains global RAN models across distributed gNBs without transmitting raw user I/Q or privacy-sensitive telemetry over capacity-constrained fronthaul links. LCM algorithms continuously monitor inference confidence and trigger deterministic fallback to classical non-AI algorithms if distribution drift occurs.
 
 ### 3.4 What the whitepaper supports
+
+"Figures" here means the original impact figures, now listed in [Section 3.8](#38-source-check-of-the-original-figures).
 
 | Item in Sections 3.1–3.3 | Method in the whitepaper? | Figures in the whitepaper? |
 |---|---|---|
@@ -266,7 +269,7 @@ About 95% of a mobile radio network product's life-cycle emissions occur during 
 
 - **AI's role:** predict traffic so the station picks the right mode and wakes in time. One LSTM-based method reported about **15%** lower base station power while keeping queues stable [WP p.42].
 - **Antenna muting:** switch off some antennas while still meeting each user's throughput needs [WP p.43–44].
-- The 27% and 80% savings in Section 3.3 are not in the whitepaper.
+- **Signal timing matters too.** Sending SSB and SIB1 less often saved up to 84.8% in 3GPP simulations, but access delay grows in proportion [S11].
 
 ### 3.7 New architectures and emerging topics
 
@@ -278,6 +281,43 @@ About 95% of a mobile radio network product's life-cycle emissions occur during 
 | **Digital twins** | Train and test models safely, including on the Colosseum emulator | The twin must follow real conditions closely [WP p.56–57] |
 | **Semantic communication** | Send meaning instead of exact bits | Needs shared background knowledge and large training sets [WP p.54–55] |
 | **LLM-designed schedulers** (ALLSTaR) | Generate scheduler code from stated intent | Early stage; 18 algorithms compared on a 5G testbed [WP p.28] |
+
+### 3.8 Source check of the original figures
+
+Every figure that was marked [BASE] in Sections 1, 3, 5 and 6 was searched for in December 2026. "Not found" means the search failed, not that the claim is proven false.
+
+**Verdicts:** ✅ supported · 🟡 partly supported, or true only under narrower conditions · ❌ wrong as written · ⚪ no source found
+
+| Original figure | Verdict | What the sources say |
+|---|---|---|
+| Up to 100% of DMRS removed | 🟡 | Shown in simulation only [S15] |
+| 10–20% better spectral efficiency without pilots | 🟡 | 4–8% from removing pilots; 18% or more only if the cyclic prefix goes too [S15, S16] |
+| 25% better SINR with amplifier distortion | ⚪ | Different measure found: 19% more link range [S17] |
+| 70–85% less CSI feedback | 🟡 | 8–79% across companies; one outlier near 83% [S10] |
+| Over 90% cosine similarity | ⚪ | Not found at that compression level |
+| 0.5–1.5 dB from learned waveforms | 🟡 | 0.3 dB to 2.5 dB, depending on phase noise and what is learned [S18, S19] |
+| 10 cm to sub-meter positioning | 🟡 | Below 0.4 m and 1 m in 3GPP results [S10]; about 0.06 m read from the Ericsson chart [READ p.5]. All simulated |
+| 70% less beam-sweeping overhead | ✅ | 75% fewer beams measured, with some loss of accuracy [S10] |
+| 70% less initial access latency | ⚪ | Not found |
+| 8.9 bit/s/Hz multi-cell average | ⚪ | Not found |
+| Sub-millisecond beam recovery | ⚪ | Not found |
+| 35% lower URLLC/XR latency | 🟡 | 25.6% on average, up to 33.6%, but for ordinary apps rather than URLLC [S14] |
+| 0.9–1.4 ms RAN loop | ⚪ | Not found. The field trial averages were 14.5–32 ms [S14] |
+| 20–30% better cell-edge throughput | 🟡 | 1.3x in early vendor results [S27] |
+| RIS coverage from 70% to over 99% | 🟡 | 77% to 95%, and 46% to 95%, in simulation [S21] |
+| RIS giving 2x–3x spectral efficiency | ⚪ | Not found |
+| Over 50% fewer handover failures and ping-pongs | 🟡 | True in some simulations, not in general [S12, S22, S23] |
+| The same at 1,000 km/h | ⚪ | Not found |
+| 27% average energy saving | ✅ | 26.6% in a field trial, of which AI added about 5 points [S14] |
+| About 80% saving at low load | 🟡 | Up to 84.8%, from sending common signals less often. This is **not** an AI gain [S11] |
+| SSB period up to 160 ms | ✅ | Already the maximum in 5G, so not new. Longer periods increase access delay [S11] |
+| 1,024 elements, 400 MHz | ✅ | Described as a 6G direction [S28] |
+| AI model split at 1.5 Gbit/s, 10 ms | ✅ | A 3GPP requirement for factory robots [S13] |
+| RAN sites 20–30% utilized | ✅ | Below 25% [S25] and 30–40% [S26]; mostly vendor sources |
+| 36 Gbit/s, under 10 ms, 20 carriers **on FR2** | ❌ | The demo is real, but it used **FR1**: 20 cells of 100 MHz [S24] |
+| 1 Tbps peak, 0.1 ms latency | 🟡 | Samsung's 2020 vision [S29], not an IMT-2030 target |
+| 100 bit/s/Hz, 1,000 km/h | 🟡 | A 2019 paper that calls its own table speculative [S30] |
+| 10 Gbit/s per user, 100x energy efficiency | ⚪ | Not found |
 
 ---
 
@@ -300,7 +340,7 @@ This section covers the use cases in the Ericsson talk. Chart values marked [REA
 - **Method:** the UE sends SRS, several receivers measure it, and a model estimates the position. *Direct* AI outputs the position; *AI-assisted* outputs an intermediate value such as time of arrival [S5].
 - **Result:** indoor factory with 40% clutter. At the 90th percentile the error is about 0.06 m with AI and about 9 m with the conventional line-of-sight, time-of-arrival method [READ p.5].
 - **Why AI helps:** geometric methods need line-of-sight paths. A model can learn from reflections instead.
-- **Caveat:** testing on a different random factory layout with the same clutter settings gave notably worse accuracy. Fine-tuning with 1,000–2,000 samples, against 16,000 for the original training, was studied as a remedy [S5].
+- **Caveat:** testing on a different random factory layout with the same clutter settings gave notably worse accuracy. Fine-tuning with 1,000–2,000 samples, against 16,000 for the original training, was studied as a remedy [S5]. It helps only partly: with 12–25% of the full dataset, most companies still saw errors **1.6 to 5 times** those of a fully trained model [S10].
 
 ### 4.3 Sparse orthogonal pilots (AI receiver)
 
@@ -338,9 +378,9 @@ This section covers the use cases in the Ericsson talk. Chart values marked [REA
 - **Result:** +5–10% downlink throughput over the 3GPP exhaustive-search benchmark, but limited gain over Ericsson's advanced product algorithms [PDF p.6].
 - **Lesson:** a weak baseline can make an ordinary result look strong.
 
-### 4.7 Where this evidence differs from Section 3
+### 4.7 Where the Ericsson evidence differs from the original claims
 
-| Topic | Section 3 claim [BASE] | Evidence here | Suggested position |
+| Topic | Original claim | Evidence here | Suggested position |
 |---|---|---|---|
 | Pilot removal | Removes up to 100% of DMRS for 10–20% better spectral efficiency | Sparse pilots capture most of the gain, about 6% peak throughput in one low-layer case | Expect larger gains only with many layers, and test it |
 | Beam management | Up to 70% less sweeping overhead | +5–10% throughput, little over strong baselines | Report overhead **and** throughput |
@@ -396,7 +436,7 @@ Paper keys refer to the whitepaper's reference list (pages 64–99). Cite the or
   * AI/ML-assisted **Network Slicing** (predicted slice-level load and per-slice UE performance feedback).
   * **Coverage and Capacity Optimization (CCO)** (exchanging predicted future CCO states across gNB-DU and gNB-CU).
   * **Split Architecture & NR-DC Mobility** (continuous Minimization of Drive Tests [MDT] collection across RRC states).
-* **`AIML_MT_Ph2` (1000030):** Enhances direct device-to-device (D2D) and network model transfer (supporting up to **1.5 Gbps** throughput and **10 ms** latency for distributed learning/inference).
+* **`AIML_MT_Ph2` (1000030):** Enhances direct device-to-device (D2D) and network model transfer (supporting up to **1.5 Gbps** at **10 ms** latency for splitting a model between factory robots [S13]).
 
 ### 5.2 Release 20 (5G-Advanced Completion & 6G Study Phase — 2025–2027)
 * **`RP-251870` (AI/ML for NR Air Interface Enhancements):** Moves from one-sided to **two-sided AI/ML models** (matched encoder-decoder neural networks split across UE and gNB) for spatial/frequency CSI compression, including model ID pairing, activation, deactivation, switching, and fallback signaling.
@@ -438,7 +478,7 @@ Dates after December 2026 are plans.
 
 ## 6. AI-RAN Hardware & Compute Architecture
 
-> **Evidence status: [BASE].** The figures in this section come from the original version of this file and have no source attached. Treat them as hypotheses to check, not as results to cite.
+> **Evidence status: figures checked December 2026.** The figures in Section 6.2 now have sources. The timing classes and hardware mapping in Section 6.1 are from the original file and reflect common practice [GEN].
 
 Running deterministic sub-millisecond L1 neural receivers alongside L2/L3 AI models requires converging traditional telco baseband processing with accelerated computing (as defined by the **AI-RAN Alliance WG2 & WG3** and validated on platforms such as NVIDIA Aerial / Grace Hopper GH200).
 
@@ -451,9 +491,9 @@ Running deterministic sub-millisecond L1 neural receivers alongside L2/L3 AI mod
 | **Non-RT RIC rApps & Foundation Model Training** | Non real-time (> 1 s to hours) | Edge/Regional Data Center GPU clusters | Distributed Federated Learning, digital twin simulation, and offline policy training. |
 
 ### 6.2 Dynamic Multi-Tenancy & Resource Sharing (AI-and-RAN)
-* **Addressing RAN Underutilization:** Traditional macro RAN sites operate at an average utilization of only **20–30%** over a 24-hour cycle, leaving significant peak compute capacity idle during off-peak hours.
+* **RAN underutilization:** NVIDIA cites an average utilization **below 25%** at most RAN sites [S25]. A survey paper gives **30–40%** for GPU servers running only RAN work [S26]. Much of the capacity is idle off-peak. Most of these figures come from vendors with an interest in the result.
 * **Hardware Partitioning (MIG):** Technologies like **Multi-Instance GPU (MIG)** partition a single physical GPU (such as GH200) into hardware-isolated slices with guaranteed memory bandwidth and compute cores.
-* **Policy-Driven Orchestration:** An AI-RAN Platform & Infrastructure (P&I) Orchestrator dynamically shifts GPU slices between deterministic L1/L2 RAN processing and external generative AI / LLM inference workloads. Validated field implementations have demonstrated **36 Gbps throughput at sub-10 ms latency across 20 component carriers (FR2)** running concurrently with LLM inference, automatically reclaiming GPU slices within milliseconds during sudden RAN traffic surges.
+* **Policy-driven orchestration:** An orchestrator shifts GPU slices between RAN processing and AI workloads. SynaXG reported **more than 36 Gbit/s at under 10 ms latency across 20 cells of 100 MHz on FR1**, using one NVIDIA GH200. It also ran FR2 alongside FR1 and AI workloads, with latency as low as 5 ms, and moved GPU slices without interrupting service [S24]. These are self-reported results. *(Corrected: an earlier version of this file said the 36 Gbit/s was on FR2.)*
 
 ### 6.3 Product readiness
 
@@ -479,7 +519,7 @@ A practical approach is to start with statistical models, test on ray-traced sit
 
 ## 7. Key Engineering Challenges & Mitigations
 
-> **Evidence status: [BASE].** The figures in this section come from the original version of this file and have no source attached. Treat them as hypotheses to check, not as results to cite.
+> **Evidence status:** this list is from the original file and contains no performance figures. The first two points agree with the Ericsson talk and the whitepaper [PDF p.14, p.18; WP p.9, p.18].
 
 1. **Generalization & Out-of-Distribution (OOD) Drift:** Wireless channels vary wildly across weather, urban geometry, and user mobility. *Mitigation:* Online continual learning on edge hardware paired with real-time LLR/BLER (Block Error Rate) confidence monitors that trigger deterministic fallback to classical MMSE/LDPC receivers.
 2. **Multi-Vendor Interoperability (Two-Sided Models):** When a UE from Vendor A communicates with a gNB from Vendor B, split autoencoders must share compatible latent representations. *Mitigation:* 3GPP Release 20 standardized model ID signaling, capability reporting, and joint reference dataset/over-the-air (OTA) calibration protocols.
@@ -523,7 +563,7 @@ The talk lists these for the road ahead [PDF p.17]:
 
 ```mermaid
 flowchart TD
-    A["1. Learn the basics<br/>Sections 1, 2 and 5"] --> B["2. Check the evidence<br/>Find sources for BASE claims"]
+    A["1. Learn the basics<br/>Sections 1, 2 and 5"] --> B["2. Check the evidence<br/>Use the verdicts in Section 3.8"]
     B --> C{"3. Choose one use case"}
 
     C -->|"Receiver"| D1["Sparse pilots<br/>or DPoD"]
@@ -609,9 +649,9 @@ Check licenses and current versions before committing to one.
 
 ### 8.5 What still needs verification
 
-1. All [BASE] figures in Sections 3, 6 and 7, starting with those you plan to use. The whitepaper was checked and contains none of the Section 3 impact figures, so another source is needed.
+1. The figures marked ⚪ in [Section 3.8](#38-source-check-of-the-original-figures). Do not cite them unless you find a source.
 2. ITU-R values in Section 1.2, against M.2160 and the newer minimum-requirements report, M.2576, which a search summary lists as approved in November 2026.
-3. The work-item numbers and descriptions in Sections 5.1 and 5.2, against the 3GPP portal.
+3. The work-item descriptions in Sections 5.1 and 5.2, against the 3GPP portal. Search results matched work item 1020093 and documents RP-240774 and RP-240323; the numbers 1050124 and 1000030 were not confirmed.
 4. The current 6G AI use-case list, against the latest RAN1 reports.
 
 ---
@@ -669,6 +709,27 @@ Check licenses and current versions before committing to one.
 | **[S7]** | [WhatTheSpec summary of RAN1 #125](https://whatthespec.net/summarizemeetings/m/TSGR1_125), May 2026 | AI-generated summary; confirm in the official report |
 | **[S8]** | [Nokia: 6G standardization and AI/ML on the physical layer](https://inatel.br/xgmobile/documents/work-internacional-2025/26-11/03-dick-melgarejo-insights-on-3gpp-standardization-on-6g-how-aiml-is-shaping-the-radio-interface.pdf), 2025 | Further reading: a second vendor's view |
 | **[S9]** | [Industrial Viewpoints on RAN Technologies for 6G](https://arxiv.org/abs/2508.08225), 2025 | Further reading |
+| **[S10]** | [3GPP TR 38.843 V19.0.0](https://www.3gpp.org/ftp/Specs/archive/38_series/38.843/38843-j00.zip), AI/ML for the NR air interface | Read directly (relevant clauses); company simulations |
+| **[S11]** | [3GPP TR 38.864 V18.1.0](https://www.3gpp.org/ftp/Specs/archive/38_series/38.864/38864-i10.zip), network energy savings | Read directly (relevant clauses); simulations with static settings |
+| **[S12]** | [3GPP TR 38.744 V19.0.1](https://www.3gpp.org/ftp/Specs/archive/38_series/38.744/38744-j01.zip), AI/ML for mobility | Read directly (relevant clauses); simulations |
+| **[S13]** | [3GPP TS 22.261 V20.8.1](https://www.3gpp.org/ftp/Specs/archive/22_series/22.261/22261-k81.zip), Table 7.10.2-1 | Read directly; a requirement, not a measured result |
+| **[S14]** | [Towards AI-Native RAN: An Operator's Perspective](https://arxiv.org/abs/2507.08403), China Mobile and others, 2025 | Read directly; field trial with over 5,000 base stations, self-reported |
+| **[S15]** | [End-to-end Learning for OFDM](https://arxiv.org/abs/2009.05261), 2020 | Read directly; simulation |
+| **[S16]** | [Trimming the Fat from OFDM](https://arxiv.org/abs/2101.08213), 2021 | Read directly; simulation |
+| **[S17]** | [HybridDeepRx](https://arxiv.org/abs/2106.16079), 2021 | Read directly; simulation and link budget |
+| **[S18]** | [Constellation Shaping under Phase Noise for Sub-THz](https://arxiv.org/abs/2311.12433), 2023 | Read directly; simulation |
+| **[S19]** | [Waveform Learning under Phase Noise for Sub-THz](https://arxiv.org/abs/2406.18578), 2024 | Read directly; simulation |
+| **[S20]** | [Samsung Research: AI CSI compression for FR3](https://research.samsung.com/blog/Large-Scale-AI-CSI-Compression-for-6G-FR3) | Read directly; vendor test on one campus |
+| **[S21]** | [RIS: Performance Assessment Through a System-Level Simulator](https://arxiv.org/abs/2111.10791), 2021 | Read directly; simulation |
+| **[S22]** | [Deep and Transfer Learning for Handover in O-RAN](https://arxiv.org/abs/2404.08113), 2024 | Read directly; simulation |
+| **[S23]** | [Reinforcement Learning-Based Handover for 5G/6G AI-RAN](https://www.mdpi.com/2411-5134/11/1/8) | Only the result passages were read; about 22 handovers in the quoted case |
+| **[S24]** | [SynaXG on NVIDIA AI Aerial](https://vertexholdings.com/news/synaxg-proves-the-art-of-the-possible-with-fully-software-defined-ai-ran-on-nvidia-ai-aerial/) | Read directly; press release |
+| **[S25]** | [NVIDIA: AI cloud infrastructure for 5G vRAN](https://developer.nvidia.com/blog/unlocking-new-opportunities-with-ai-cloud-infrastructure-for-5g-vran) | Read directly; vendor blog |
+| **[S26]** | [AI-RAN: Transforming RAN with AI-driven Computing Infrastructure](https://arxiv.org/abs/2501.09007), 2025 | Read directly |
+| **[S27]** | [NVIDIA: Spectral efficiency with AI-native RAN](https://developer.nvidia.com/blog/maximize-spectral-efficiency-with-ai-native-ran-and-nvidia-ai-aerial) | Read directly; vendor blog, early results |
+| **[S28]** | [Nokia: Extreme massive MIMO white paper](https://www.nokia.com/asset/i/210786) | Read directly; vendor simulation |
+| **[S29]** | [Samsung 6G vision, 2020](https://news.samsung.com/uk/samsungs-6g-white-paper-lays-out-the-companys-vision-for-the-next-generation-of-communications-technology) | Read directly; vision paper announcement |
+| **[S30]** | [A Speculative Study on 6G](https://arxiv.org/abs/1902.06700), 2019 | Read directly; speculative by its own description |
 
 ### References listed in the Ericsson talk [PDF p.20]
 
