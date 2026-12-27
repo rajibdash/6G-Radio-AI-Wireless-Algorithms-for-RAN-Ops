@@ -14,6 +14,7 @@
 - **Purpose:** these are independent research notes for study and investigation. They are not a standard, a product specification, or engineering, legal or investment advice.
 - **No endorsement:** this is not an official publication of Ericsson, the AI-RAN Alliance, 3GPP, ITU-R or any other organization named here, and none of them has reviewed or endorsed it.
 - **Accuracy:** the content may contain errors or go out of date. Many figures come from simulations, vendor statements or summaries by others, and 6G standardization is still in progress. Check the original source before citing or relying on any figure. Tags in square brackets, such as [S1], point to the sources in [Section 10](#10-references).
+- **Unsourced content:** [GEN] marks general engineering knowledge to confirm before citing, and [BASE] marks original content with no source found, which should not be cited.
 - **Rights:** the source documents, quoted figures, product names and trademarks belong to their respective owners.
 
 ### Table Of Contents
