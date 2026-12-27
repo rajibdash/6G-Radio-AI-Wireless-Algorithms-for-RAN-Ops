@@ -13,7 +13,7 @@
 
 - **Purpose:** these are independent research notes for study and investigation. They are not a standard, a product specification, or engineering, legal or investment advice.
 - **No endorsement:** this is not an official publication of Ericsson, the AI-RAN Alliance, 3GPP, ITU-R or any other organization named here, and none of them has reviewed or endorsed it.
-- **Accuracy:** the content may contain errors or go out of date. Many figures come from simulations, vendor statements or summaries by others, and 6G standardization is still in progress. Check the original source before citing or relying on any figure. The [evidence tags](#evidence-tags) show where each one comes from.
+- **Accuracy:** the content may contain errors or go out of date. Many figures come from simulations, vendor statements or summaries by others, and 6G standardization is still in progress. Check the original source before citing or relying on any figure. Tags in square brackets, such as [S1], point to the sources in [Section 10](#10-references).
 - **Rights:** the source documents, quoted figures, product names and trademarks belong to their respective owners.
 
 ### Table Of Contents
@@ -694,19 +694,6 @@ Check licenses and current versions before committing to one.
 ---
 
 ## 9. Glossary
-
-### Evidence tags
-
-| Tag | Meaning |
-|---|---|
-| **[PDF p.N]** | Page N of the Ericsson talk |
-| **[READ p.N]** | Read by eye from a chart on page N of the talk; approximate |
-| **[WP p.N]** | Page N of the AI-RAN Alliance whitepaper, which summarizes other papers |
-| **[S1]–[S44]** | External source, listed in [Section 10](#10-references) |
-| **[GEN]** | General engineering knowledge; confirm before citing |
-| **[BASE]** | Original claim with no source found; do not cite |
-
-### Terms
 
 | Term | Meaning |
 |---|---|
