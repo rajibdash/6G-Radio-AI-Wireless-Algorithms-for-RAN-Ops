@@ -78,7 +78,7 @@ Three kinds of number are often mixed up in 6G literature. This table keeps them
 | Reliability | Predictive handover, model-drift fallback |
 | Mobility | Channel-aging prediction, satellite tracking |
 
-**What does this mean for research**
+**What does this mean for research?**
 
 - Latency, connection density and reliability minimums are the **same as 5G**. The formal increases are in spectral efficiency, data rate, bandwidth and positioning, plus the new sensing and AI capabilities.
 - The 36 Gbit/s peak is simply 60 bit/s/Hz over an assumed 600 MHz [S2].
@@ -89,7 +89,7 @@ Three kinds of number are often mixed up in 6G literature. This table keeps them
 
 ## 2. Core Concepts
 
-### 2.1 Why "AI air interface" would mark a generation
+### 2.1 Why "AI air interface" would mark a generation?
 
 Each generation has been associated with a new physical-layer capability [PDF p.3]:
 
