@@ -2,7 +2,10 @@
 
 **Scope:** Investigation notes on AI in the 6G (IMT-2030) Radio Access Network: algorithms, evidence, standardization, compute, and a plan for independent research.
 
-**Main source document:** Mårten Sundberg, Ericsson Research, *"6G – The first generation with an AI air interface?"*, SweWIN, 2025-10-13 ([PDF in this repository](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>)).
+**Main source documents:**
+
+1. Mårten Sundberg, Ericsson Research, *"6G – The first generation with an AI air interface?"*, SweWIN, 2025-10-13 ([PDF in this repository](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>)). One vendor's view, with its own results.
+2. AI-RAN Alliance, Working Group 1, *"TG#1: State-of-the-Art AI/ML Applications for Improvements in RAN Performance"* ([PDF in this repository](<AI-RAN-WG1-AI-for-RAN-Whitepaper (3).pdf>), file dated January 2026). A survey of published research.
 
 **Last updated:** 2026-12-27
 
@@ -12,6 +15,7 @@
 |---|---|---|
 | **[PDF p.N]** | Stated on page N of the Ericsson talk | One vendor's view, October 2025 |
 | **[READ p.N]** | Value read by eye from a chart on page N | Approximate; do not cite as exact |
+| **[WP p.N]** | Stated on page N of the AI-RAN Alliance whitepaper | A literature survey: its numbers come from other papers, under their own test conditions |
 | **[S1]–[S9]** | External source, listed in [Section 10](#10-references) | See the note beside each source |
 | **[GEN]** | General engineering knowledge | Confirm before citing |
 | **[BASE]** | Claim from the original version of this file, no source attached | Hypothesis until sourced |
@@ -40,7 +44,8 @@
 3. **The choice of baseline decides the conclusion.** AI beam management gained 5–10% over a 3GPP benchmark but little over Ericsson's own advanced product algorithms [PDF p.6].
 4. **One-sided models are the practical starting point.** Models split between UE and base station are much harder to standardize [PDF p.4, p.18].
 5. **Real data matters more than simulated data.** An SRS model trained on synthetic data lost most of its advantage when tested on real measurements [PDF p.14].
-6. **The formal 6G minimums are far below the popular "1 Tbps" figures** (next section).
+6. **RAN operations is a strong area for AI research.** Published work covers traffic steering, fault prediction, slicing and energy saving, but independently built AI apps can conflict with each other and destabilize the network [WP p.44–49, p.57–58].
+7. **The formal 6G minimums are far below the popular "1 Tbps" figures** (next section).
 
 Commercial deployment is generally expected around **2030**. The Release 21 specifications are scheduled for completion in **March 2029** [S4].
 
@@ -143,13 +148,7 @@ There are three ways to handle changing conditions: **generalize** (one model fo
 
 ## 3. Layer-by-Layer AI Wireless Algorithms
 
-> **Evidence status: [BASE].** The figures in this section come from the original version of this file and have no source attached. Treat them as hypotheses to check, not as results to cite.
-> Section 4 gives sourced evidence for several of the same topics, and Section 4.7 compares the two.
-
-The AI-RAN Alliance Working Group 1 (WG1) defines a three-stage evolution toward the AI-native air interface:
-* **Stage 1 (AI-Assisted):** Parameter optimization enhancing existing transceiver blocks.
-* **Stage 2 (AI-Replaced):** Neural networks replacing discrete functional blocks (e.g., channel estimation, equalization, demapping).
-* **Stage 3 (AI-Native End-to-End):** Jointly trained transmitter-receiver autoencoders optimizing modulation, coding, and waveform design without explicit traditional signal processing blocks.
+> **Evidence status: methods supported, figures [BASE].** The AI-RAN Alliance whitepaper supports most of the *methods* in Sections 3.1–3.3. **None of the "Quantitative Impact" figures appear in it**, so treat those as hypotheses to check, not results to cite. [Section 3.4](#34-what-the-whitepaper-supports) gives the item-by-item check, and Section 4 has sourced results.
 
 ### 3.1 Physical Layer (Layer 1) — Sub-Millisecond Control Loops (< 1 ms)
 Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7–15 GHz cm-wave)** with channel bandwidths up to **400 MHz** and **Giga-MIMO arrays (up to 1,024 antenna elements)**:
@@ -214,6 +213,71 @@ Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7�
 3. **Federated Learning (FL) & Model Lifecycle Management (LCM)**
    * **Architectures:** Decentralized Federated Averaging (FedAvg/FedProx) paired with Statistical Drift Detectors (KL-divergence / Wasserstein distance monitors).
    * **Mechanism:** Trains global RAN models across distributed gNBs without transmitting raw user I/Q or privacy-sensitive telemetry over capacity-constrained fronthaul links. LCM algorithms continuously monitor inference confidence and trigger deterministic fallback to classical non-AI algorithms if distribution drift occurs.
+
+### 3.4 What the whitepaper supports
+
+| Item in Sections 3.1–3.3 | Method in the whitepaper? | Figures in the whitepaper? |
+|---|---|---|
+| Three-stage evolution | Yes [WP p.7–8]. Stage 3 means AI in *almost all* blocks | – |
+| Neural receivers | Yes: DeepRx, hybrid and real-time GPU receivers [WP p.8–9] | No |
+| CSI compression and prediction | Yes: autoencoders, transformers, recurrent networks [WP p.15–18] | No |
+| Learned waveforms and constellations | Yes [WP p.10–11] | No |
+| Positioning and ISAC | Yes [WP p.50–54]. Centimeter accuracy is given as a *requirement*, not a result | No |
+| Beam management | Yes [WP p.22–25] | Different ones ([Section 4.9](#49-results-reported-in-the-literature)) |
+| MU-MIMO pairing and scheduling | Yes: DQN, DDPG, PPO, SAC [WP p.25–28] | Different ones ([Section 4.9](#49-results-reported-in-the-literature)) |
+| RIS and distributed MIMO | Yes [WP p.35–38]. Physics-informed networks are not mentioned | No |
+| 5G/6G spectrum sharing | Partly: 4G/5G sharing with DQN [WP p.30] | – |
+| Predictive handover | Yes, for terrestrial networks [WP p.33–34]. Satellite handover is not covered | Different ones ([Section 4.9](#49-results-reported-in-the-literature)) |
+| Energy saving | Yes [WP p.40–44] | Different ones ([Section 3.6](#36-base-station-sleep-modes)) |
+| Federated learning and LCM | Yes, for several uses [WP p.15, p.18, p.46] | – |
+
+### 3.5 RAN operations and network management
+
+This area is only touched on in Section 3.3. All results below were reported by individual papers and summarized in the whitepaper.
+
+| Task | AI approach | Reported result |
+|---|---|---|
+| **Traffic steering** | Reinforcement learning per user in O-RAN | Up to 50% better throughput and spectral efficiency, in ns-3 simulation [WP p.45] |
+| **Service function chaining** | Graph neural network | 20% better resource use, 5% more throughput [WP p.45] |
+| **Fault prediction** (FALCON) | Random forest on infrastructure, platform and RAN telemetry | Over 98% accuracy and F1 [WP p.47] |
+| **Root-cause analysis** (Simba) | Graph network plus transformer | Outperforms LTE-focused solutions; uses simulated data [WP p.47–48] |
+| **DDoS detection** (TenaxDoS) | Federated plus continual learning | Over 98.8% accuracy [WP p.46] |
+| **Attack detection** (6G-XSEC) | Unsupervised model plus an LLM for explanation | 100% on five documented attacks [WP p.47] |
+| **xApp conflict detection** (GRAPHICA) | Graph neural network | Over 98% F1 [WP p.48] |
+| **Slice demand forecasting** | CNN and RNN with hysteresis rules | Up to 91% accuracy [WP p.49] |
+
+**Points to watch**
+
+- **Conflicting xApps and rApps.** Apps from different vendors can set opposing policies and degrade service. The conflicts may be direct, indirect or implicit [WP p.47–48].
+- **High accuracy can mislead.** Faults are rare, so report precision, recall and false alarms per day as well as accuracy [GEN].
+- **Scaling remains open.** The whitepaper names model overhead, privacy and limited edge resources as barriers to adoption [WP p.48].
+
+### 3.6 Base station sleep modes
+
+About 95% of a mobile radio network product's life-cycle emissions occur during use, so operating energy is the main target [WP p.40]. Deeper sleep saves more but takes longer to leave [WP p.41–42]:
+
+| Mode | What is switched off | Time scale |
+|---|---|---|
+| Micro sleep | Power amplifier | About one symbol |
+| Light sleep | Analog front end (mixer, DAC, synthesizer) | Milliseconds |
+| Deep sleep | Digital baseband processing and analog front end | At least tens of milliseconds |
+| Carrier shutdown | Power amplifier, transceiver, DPD chips, some baseband | Seconds; minutes with network coordination |
+| Hibernate | All radio components | Minutes |
+
+- **AI's role:** predict traffic so the station picks the right mode and wakes in time. One LSTM-based method reported about **15%** lower base station power while keeping queues stable [WP p.42].
+- **Antenna muting:** switch off some antennas while still meeting each user's throughput needs [WP p.43–44].
+- The 27% and 80% savings in Section 3.3 are not in the whitepaper.
+
+### 3.7 New architectures and emerging topics
+
+| Topic | What AI does | Main difficulty |
+|---|---|---|
+| **Distributed MIMO** | Power control, access-point selection, user clustering | Supervised models did *worse* than the baseline under shadow fading and mobility [WP p.36] |
+| **RIS** | Channel estimation, phase-shift control | The combined channel through the surface is hard to measure in real time [WP p.37–38] |
+| **Extremely large MIMO** | Near-field channel estimation and beam training | Beams depend on distance as well as angle, which raises training overhead [WP p.38–39] |
+| **Digital twins** | Train and test models safely, including on the Colosseum emulator | The twin must follow real conditions closely [WP p.56–57] |
+| **Semantic communication** | Send meaning instead of exact bits | Needs shared background knowledge and large training sets [WP p.54–55] |
+| **LLM-designed schedulers** (ALLSTaR) | Generate scheduler code from stated intent | Early stage; 18 algorithms compared on a 5G testbed [WP p.28] |
 
 ---
 
@@ -295,6 +359,28 @@ More than 30 new use cases were proposed. These are the 13 most popular from the
 
 The talk describes the industry as "scattered" in both ambition and preferred functions, so this list shows interest rather than decisions.
 
+### 4.9 Results reported in the literature
+
+Radio results collected by the whitepaper. Each comes from a separate study with its own baseline, so **do not compare them with each other**.
+
+| Area | Reported result | Paper key |
+|---|---|---|
+| Beam selection, using sub-6 GHz uplink to predict the downlink beam | 33% better selection accuracy, less signaling [WP p.23] | [Isa+23] |
+| Learned codebooks for large arrays in FR3 | Over 10 dB better beam alignment, over 25% better network spectral efficiency than traditional codebooks [WP p.24] | [DH25] |
+| Channel estimation (Channelformer) | Up to 70% fewer parameters without performance loss [WP p.18] | [LT23] |
+| Precoding foundation model | Near-WMMSE performance with 8x less complexity [WP p.22] | [Eme+25] |
+| MU-MIMO scheduling (SMART) | Close to optimal proportional fair, over 10x less computation in medium networks [WP p.27] | [An+23] |
+| Proactive handover | Nearly zero handover failures, in simulation [WP p.34] | [Par+24] |
+
+Paper keys refer to the whitepaper's reference list (pages 64–99). Cite the original paper, not the survey.
+
+**Patterns across the survey**
+
+- **Lower complexity is a common benefit.** Many models approximate a known near-optimal algorithm at much lower cost instead of beating it.
+- **Real-world generalization is a stated concern.** Many receiver studies train and test on simulated channels only, and relying on a single 3GPP channel model can weaken both steps [WP p.9]. This matches the SRS result in Section 4.5.
+- **A gap in scheduling.** The authors say a feasible 3GPP-compliant AI scheduler that is both fair and low in complexity is still missing [WP p.28].
+- **The two documents differ in tone.** The whitepaper presents AI-native 6G as a foundational shift. The Ericsson talk calls the gains evolutionary and expects AI to be optional.
+
 ---
 
 ## 5. 3GPP Standardization Roadmap (Release 19, Release 20 & Toward Release 21)
@@ -345,6 +431,7 @@ Dates after December 2026 are plans.
 - **CSI compression:** at RAN1 #125 (May 2026), agreements covered quantization, data collection and inter-vendor training collaboration. Some details, including latent message formats, were proposed for completion at RAN1 #126 [S7].
 - **Sparse DMRS:** several companies submitted proposals to RAN1 #125 supporting it for 6G [S7]. No final decision was found.
 - **One-sided models:** RAN4 has identified no general interoperability issue so far, and handles interoperability and monitoring per use case [S6].
+- **Why two-sided models are hard:** the trained model itself defines the air interface, unlike a traditional written specification, and its parts sit in products from different companies [WP p.18].
 - **Not found:** a confirmed final list of 6G AI use cases. Check the latest RAN1 and RAN plenary reports.
 
 ---
@@ -374,6 +461,19 @@ Running deterministic sub-millisecond L1 neural receivers alongside L2/L3 AI mod
 - **Network side:** Ericsson's RAN Processor 6655/72 is shown against the 6651 with **3x** dynamic storage (more inference) and **20x** persistent storage (more preloaded models), plus processors sized for both RAN and AI workloads [PDF p.16].
 - **Digital twins** can supply varied, realistic training data and test models in conditions they have not seen [PDF p.15].
 - **Two hardware paths:** Section 6.1 focuses on GPUs, while the Ericsson example runs inference on purpose-built silicon and CPU vector instructions. State which one you assume, because it changes the latency and energy results.
+
+### 6.4 Choosing channel data
+
+The whitepaper compares three ways to produce channel data [WP p.13]:
+
+| | Statistical | Ray tracing | Generative AI |
+|---|---|---|---|
+| **Accuracy** | Moderate | High | High if trained on good data |
+| **Compute cost** | Low | High, reduced by GPUs | Moderate to high |
+| **Generalization** | Broad, but little spatial or temporal detail | Only the modeled site | Across sites if training data is diverse |
+| **Examples** | 3GPP models, WINNER, QuaDRiGa | Shooting-and-bouncing rays, METIS | GANs, variational autoencoders, diffusion |
+
+A practical approach is to start with statistical models, test on ray-traced sites, then confirm on measurements [GEN].
 
 ---
 
@@ -407,6 +507,13 @@ The talk lists these for the road ahead [PDF p.17]:
 - Balancing generalization and specialization
 - Data ownership
 - Industry agreement on where AI in the physical layer is useful
+
+### 7.3 Security of AI in the RAN
+
+- **Threats:** adversarial inputs, data poisoning, model inversion and backdoors. Closed-loop control can turn one bad decision into a cascade of failures [WP p.57].
+- **Misconfiguration is also a security risk.** Conflicting xApps or rApps can disrupt service without any attacker [WP p.57–58].
+- **Reported defenses:** autoencoders that filter inputs to a reinforcement-learning controller cut wrong decisions by up to 70%. A deep-learning detector for radio-control-layer attacks reached over 85% accuracy [WP p.57].
+- **Fronthaul timing:** a machine-learning monitor detected spoofing and replay attacks on the timing protocol with over 97.5% accuracy [WP p.48].
 
 ---
 
@@ -471,8 +578,10 @@ Yellow diamonds are decision points. A negative result still counts: it goes to 
 | 4 | How few fine-tuning samples restore positioning accuracy in a new layout? | 90% error | Time-of-arrival positioning | Medium |
 | 5 | Which monitoring signal best triggers fallback to the non-AI method? | Detection delay, false alarms | Fixed BLER threshold | Medium |
 | 6 | When does AI energy saving use more energy than it saves? | Net energy at 0% and up to 30% load | Rule-based sleep | Medium |
+| 7 | How reliably can conflicts between xApps be found before they affect users? | Precision, recall, service impact | Rule-based conflict checks | Medium; needs a RIC simulator or testbed |
+| 8 | Can a low-complexity AI scheduler match proportional fair for changing user numbers? | Throughput, fairness, run time | Proportional fair | Medium |
 
-**Suggested start: question 1.** It is one-sided, needs only simulation, has a clear baseline, and the talk gives a reference result. Question 5 is the best fit if your main interest is RAN operations, since every AI feature needs monitoring.
+**Suggested start: question 1.** It is one-sided, needs only simulation, has a clear baseline, and the talk gives a reference result. Question 5 is the best fit if your main interest is RAN operations, since every AI feature needs monitoring. Questions 7 and 8 address gaps described in the whitepaper [WP p.28, p.48].
 
 ### 8.3 Experiment checklist
 
@@ -493,13 +602,14 @@ Yellow diamonds are decision points. A negative result still counts: it goes to 
 | Channel data | 3GPP TR 38.901 models, DeepMIMO, QuaDRiGa |
 | Network-level simulation | ns-3 with 5G-LENA |
 | Software radio stack / testbed | OpenAirInterface, srsRAN |
+| Large-scale emulation with radio hardware in the loop | Colosseum [WP p.56] |
 | RAN control (xApps and rApps) | O-RAN Software Community RIC |
 
 Check licenses and current versions before committing to one.
 
 ### 8.5 What still needs verification
 
-1. All [BASE] figures in Sections 3, 6 and 7, starting with those you plan to use.
+1. All [BASE] figures in Sections 3, 6 and 7, starting with those you plan to use. The whitepaper was checked and contains none of the Section 3 impact figures, so another source is needed.
 2. ITU-R values in Section 1.2, against M.2160 and the newer minimum-requirements report, M.2576, which a search summary lists as approved in November 2026.
 3. The work-item numbers and descriptions in Sections 5.1 and 5.2, against the 3GPP portal.
 4. The current 6G AI use-case list, against the latest RAN1 reports.
@@ -510,8 +620,10 @@ Check licenses and current versions before committing to one.
 
 | Term | Meaning |
 |---|---|
+| **AI-for-RAN / AI-and-RAN / AI-on-RAN** | AI improving the RAN / AI and RAN sharing infrastructure / AI services running over the RAN |
 | **BLER** | Block error rate |
 | **CSI / CSI-RS** | Channel state information / the downlink reference signal used to measure it |
+| **D-MIMO** | Distributed (cell-free) MIMO: many separate access points serve users together |
 | **DFT-s-OFDM** | Uplink waveform with lower power peaks than CP-OFDM |
 | **DMRS** | Demodulation reference signal: pilots used to decode data |
 | **DPD / DPoD** | Digital pre-distortion (at the transmitter) / post-distortion (at the receiver) |
@@ -526,13 +638,23 @@ Check licenses and current versions before committing to one.
 | **MRSS** | Multi-RAT spectrum sharing between 5G and 6G |
 | **OOD** | Out of distribution: conditions unlike the training data |
 | **RAN1 / RAN2 / RAN3 / RAN4** | 3GPP groups for physical layer / radio protocols / network interfaces / performance requirements |
+| **RIS** | Reconfigurable intelligent surface: a panel that steers reflections |
 | **RIC, xApp, rApp** | RAN intelligent controller, with its near-real-time and non-real-time applications |
 | **SRS** | Sounding reference signal: uplink pilots |
+| **WMMSE** | Weighted minimum mean square error: a strong but costly precoding algorithm |
+| **XL-MIMO** | Extremely large-scale MIMO, with users in the near field |
 | **UE** | User equipment, such as a phone |
 
 ---
 
 ## 10. References
+
+### Documents in this repository
+
+| Tag | Source | Note |
+|---|---|---|
+| **[PDF]** | [Ericsson talk, SweWIN 2025](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>) | Read in full, including charts |
+| **[WP]** | [AI-RAN Alliance WG1 whitepaper](<AI-RAN-WG1-AI-for-RAN-Whitepaper (3).pdf>) | Main text (pages 4–58) read in full; the individual papers it cites were not opened |
 
 ### External sources used in this file
 
