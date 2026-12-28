@@ -407,7 +407,7 @@ These methods add to cryptography and do not replace it [GEN].
 **What this means for research**
 
 - **Test outside the training network.** Detection rates above come from different data and cannot be compared with each other. The jamming study shows how far a learned detector can fall in new conditions [S54].
-- **Test against an attacker who knows the defense.** The distillation result shows why [S58, S59].
+- **Test against stronger attacks than the defense was designed for.** A black-box attack, made without inside knowledge of the model, still worked against distillation [S59].
 - **There is a standards gap.** 3GPP's security study has 11 areas, including UE AI agents, the data framework and sensing. None is dedicated to attacks on AI models in the RAN [S53].
 
 #### Six algorithms worth implementing first
