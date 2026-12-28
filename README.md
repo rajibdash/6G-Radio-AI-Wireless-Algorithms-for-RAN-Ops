@@ -403,6 +403,7 @@ Security needs four kinds of algorithm: standard cryptography, AI that detects a
 | **Transmitter fingerprinting** | Deep network identifies a device from its hardware imperfections | Over 99% accuracy on the same day, but lower on another day, in Wi-Fi tests [S62] |
 | **Secure beamforming** | Send artificial noise where the intended receiver cannot hear it | Needs good channel knowledge of the intended receiver [S63] |
 | **Keys from the channel** | Both ends derive a key from the same channel | Needs uplink and downlink to match. A neural network can map between bands in FDD, shown numerically [S64] |
+| **Secure beamforming with sensing** | Predict the next beam and aim noise at a tracked eavesdropper ([Section 3.10](#310-learning-models-for-6g-ran-use-cases)) | Works only if radar can see the eavesdropper; simulation only [S79, S81] |
 
 These methods add to cryptography and do not replace it [GEN].
 
@@ -485,7 +486,7 @@ start from any beams within the power limit, then repeat:
 - **Most open for research:** sparse-pilot receivers, CSI compression, beam prediction and sensing signals. RAN1's choices are due in **March 2027** [UPD p.49–50].
 - **Highest risk for 6G Release 21:** learned constellations, since RAN1 found no consensus on shaping.
 - **Link to the plan:** algorithms 1, 2 and 6 fit questions 5 and 8 in [Section 8.2](#82-candidate-research-questions).
-- **Security:** attack detection that still works in a new network, and defenses for xApp models. Both suit independent work, and question 9 covers the first.
+- **Security:** attack detection that still works in a new network, and defenses for xApp models. Both suit independent work, and question 9 covers the first. Secure beamforming with sensing is a longer-term topic (question 10).
 
 ### <mark>3.10 Learning models for 6G RAN use cases</mark>
 
@@ -565,6 +566,57 @@ Layer 1 problems have clear inputs and outputs, so supervised learning dominates
 **Precoding.** Transformers work well here because reordering the users simply reorders the beams, and they cope with different numbers of users [WP p.20]. Deep unfolding keeps the WMMSE structure but replaces its costly matrix steps with simpler, trainable ones [S45]. A precoding foundation model came close to WMMSE with **8x less complexity**, without site-specific training [WP p.22]. *Runs in: DU. Status: Vendor choice.*
 
 **Positioning and sensing.** CNNs and transformers map channel responses to a position, or to intermediate values such as arrival time [WP p.53–54]. Sensing work uses CNNs, end-to-end autoencoders and RL for joint beam design [WP p.51–52]. *Runs in: UE, base station or the location function in the core network. Status: positioning Specified in Release 19; AI for sensing is Research.*
+
+#### Secure predictive beamforming for ISAC (Layer 1)
+
+> **Status: Research.** Sensing is part of the 6G study, but AI-based secure beamforming is not a listed 3GPP use case in the sources read here. All results below are simulations.
+
+**The problem.** In ISAC, one signal carries data and also lights up a target, so its echo can be measured. Two security risks follow:
+
+- **The target can be the eavesdropper.** Sensing needs strong power on the target, and that power also carries user data. A drone being tracked could read it.
+- **Others can use the echoes.** A hidden receiver can pick up the scattered signal and do its own sensing. 3GPP concludes that this *cannot be prevented* [S85].
+
+**Why predict?** Users and targets move, so a beam based on the last measurement points at the wrong place. Predictive beamforming outputs the beam for the *next* slot directly.
+
+**How a learned design works**
+
+```text
+input   = channel estimates (or radar echoes) from the past few slots
+model   = network for time series: CNN + LSTM, or transformer
+output  = beams for data, sensing and artificial noise in the next slot
+goal    = maximize  worst-case secrecy rate - weight x sensing error bound
+limits  = total transmit power, minimum sensing accuracy
+```
+
+- **Secrecy rate** is the user's data rate minus the rate the eavesdropper could decode. It is the main security measure.
+- **Sensing error bound** is usually the Cramér-Rao bound (CRLB): the lowest error any unbiased estimator can reach. A lower bound means better sensing.
+- **Training is unsupervised.** The goal itself is the loss, so no "correct beam" labels are needed (see the learning methods above).
+- **The weight sets the trade-off.** More sensing power improves tracking but can give the eavesdropper a stronger signal.
+
+**What has been researched**
+
+| Work | Model | What it does | Reported result |
+|---|---|---|---|
+| **HCL-Net** [S80] | CNN + LSTM, unsupervised | Predicts next-slot beams for vehicles from past channels; no security goal | Sum rate close to a bound with perfect channel knowledge |
+| **ECT-Net** [WP p.25] | CNN + transformer | Maps radar echoes straight to beams; no security goal | Better predictive beamforming, with no channel reports needed |
+| **ISACformer** [S79] | Transformer, unsupervised | Tracks aerial eavesdroppers by radar and protects several ground users | Close to an upper bound that ignores interference between users |
+| **Sensing-guided jamming** [S81] | Radar-aware network | Aims jamming at the likely eavesdropper, without needing its channel | Secrecy rate of about 6.9 against 4.5 and 3.6 nats/s/Hz for two rivals at 20 dB SNR, with perfect angle estimates |
+| **Movable antennas** [S82] | Kalman filter + deep RL | Predicts the eavesdropper's path, then sets antennas, beams and noise | Average reward 10–29% above three standard RL methods |
+| **Optimization, no AI** [S83, S84] | Iterative solvers | Protects against data *and* sensing eavesdroppers [S83]; uses artificial noise to help sensing too [S84] | The baselines a learned method should beat |
+
+**Where it runs.** Beam prediction belongs in the DU (Layer 1), because the result is needed in every slot. The scheduler in Layer 2 decides how to share power and time between data and sensing. Slower choices, such as the secrecy weight for an area, could sit in the near-real-time RIC. This placement is a suggestion [GEN].
+
+**3GPP position on sensing security**
+
+- **5G study, finished in September 2026.** It covers sensing of aerial objects and includes fake echoes and unauthorized passive sensing. For both, and for sensing privacy, 3GPP agreed that **no solution will be specified**. It suggests that products vary the sensing signal and check results for plausibility, but has not studied how well this works [S85].
+- **6G study, still open.** It takes the 5G study as its baseline. So far it covers who may request sensing; the privacy part is still marked "TBD" [S53].
+
+**Limits to keep in mind**
+
+- **Radar must be able to see the eavesdropper.** A drone can be tracked. A silent receiver that looks like any other phone or object cannot be told apart by its echo [GEN].
+- **The predictor can be attacked.** Fake echoes could steer the beam to the wrong place. The papers above focus on eavesdropping, not on this.
+- **It adds to encryption** and does not replace it (Section 3.9).
+- **Simulated channels only.** Test on motion patterns and sites that were not used in training.
 
 #### Layer 2 (MAC): decisions in every slot
 
@@ -976,6 +1028,7 @@ Yellow diamonds are decision points. A negative result still counts: it goes to 
 | 7 | How reliably can conflicts between xApps be found before they affect users? | Precision, recall, service impact | Rule-based conflict checks | Medium; needs a RIC simulator or testbed |
 | 8 | Can a low-complexity AI scheduler match proportional fair for changing user numbers? | Throughput, fairness, run time | Proportional fair | Medium |
 | 9 | Does a learned jamming detector still work in a network it was not trained on? | Recall, false alarms per day | Statistical change detection [S54] | Medium; use simulated or shielded signals only |
+| 10 | Does learned predictive beamforming keep its secrecy gain when the eavesdropper moves in ways not seen in training, or sends fake echoes? | Secrecy rate, sensing error | Kalman filter tracking plus optimized beams with artificial noise | High; simulation only |
 
 **Suggested start: question 1.** It is one-sided, needs only simulation, has a clear baseline, and the talk gives a reference result. Question 5 is the best fit if your main interest is RAN operations, since every AI feature needs monitoring. Questions 7 and 8 address gaps described in the whitepaper [WP p.28, p.48].
 
@@ -1060,6 +1113,8 @@ Check licenses and current versions before committing to one.
 | **RRC / MAC / RLC / PDCP / SDAP** | RAN protocols: radio resource control (Layer 3); medium access, radio link, packet data convergence and service data adaptation (Layer 2) |
 | **DU / CU** | Distributed unit (Layer 1 and lower Layer 2) / central unit (upper Layer 2 and Layer 3) of a base station |
 | **SMO / OAM** | Service management and orchestration (O-RAN) / operations, administration and maintenance |
+| **CRLB** | Cramér-Rao lower bound: the lowest error any unbiased estimator can reach; used as a sensing measure |
+| **Secrecy rate** | The user's data rate minus the rate an eavesdropper could decode |
 
 ---
 
@@ -1155,6 +1210,13 @@ Check licenses and current versions before committing to one.
 | **[S76]** | [Toward Autonomous O-RAN: A Multi-Scale Agentic AI Framework](https://arxiv.org/abs/2602.14117), 2026 | Abstract read; proposal with a proof of concept |
 | **[S77]** | [Learning to Demodulate from Few Pilots via Offline and Online Meta-Learning](https://arxiv.org/abs/1908.09049), 2019 | Abstract read; numerical results |
 | **[S78]** | [Massive MIMO Channel Prediction Via Meta-Learning and Deep Denoising](https://arxiv.org/abs/2210.08770), 2022 | Abstract read; numerical results |
+| **[S79]** | [Deep Learning-Empowered Secure Predictive Beamforming Design for ISAC Systems (ISACformer)](https://doi.org/10.1109/TWC.2025.3567799), IEEE, 2025 | Abstract read; the full paper is not free to read. Simulation |
+| **[S80]** | [Learning-based Predictive Beamforming for ISAC in Vehicular Networks](https://arxiv.org/abs/2108.11540), 2021 | Abstract and key passages read; simulation |
+| **[S81]** | [Deep Learning-Driven Friendly Jamming for Secure Multicarrier ISAC](https://arxiv.org/abs/2603.05062), 2026 | Abstract and result passages read; simulation |
+| **[S82]** | [Antenna Positioning and Beam Tracking for Full-Duplex Secure ISAC](https://arxiv.org/abs/2611.20439), 2026 | Abstract and result passage read; simulation |
+| **[S83]** | [Secure Beamforming for ISAC Under Communication and Sensing Eavesdroppers](https://arxiv.org/abs/2602.12614), 2026 | Abstract read; simulation |
+| **[S84]** | [Secrecy-Driven Beamforming for Multi-User ISAC](https://arxiv.org/abs/2509.26249), 2025 | Abstract read; simulation |
+| **[S85]** | [3GPP TR 33.777 V20.0.0, security and privacy of integrated sensing and communication](https://www.3gpp.org/ftp/specs/PDF/2026-09/Rel-20/33_series/33777-k00.pdf), September 2026 | Key issues 3–5 and conclusions read directly |
 
 ### References listed in the Ericsson talk [PDF p.20]
 
