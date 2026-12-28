@@ -1,10 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1824" width="1000" height="1824" role="img" aria-labelledby="t" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif"><title id="t">AI in the 6G RAN: the whole story in one picture</title>
-<rect width="1000" height="1824" fill="#f5f7fa"/><rect width="1000" height="92" fill="#12305c"/>
-<text x="30" y="42" font-size="29" fill="#fff" font-weight="700" text-anchor="start">AI in the 6G RAN: the whole story in one picture</text>
-<text x="30" y="71" font-size="16" fill="#d6e2f3" font-weight="400" text-anchor="start">Section numbers show where to read more in README.md (December 2026)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 3970" width="1000" height="3970" role="img" aria-labelledby="t" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif"><title id="t">AI in the 6G RAN: the whole story</title>
+<defs><linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2547"/><stop offset="1" stop-color="#1c559c"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2f8"/><stop offset="1" stop-color="#f3f8fe"/></linearGradient></defs>
+<rect width="1000" height="3970" fill="#f5f7fa"/><rect width="1000" height="122" fill="url(#hd)"/>
+<path d="M879 96 A26 26 0 0 1 931 96" fill="none" stroke="#6fa8ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.80"/>
+<path d="M855 96 A50 50 0 0 1 955 96" fill="none" stroke="#6fa8ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"/>
+<path d="M831 96 A74 74 0 0 1 979 96" fill="none" stroke="#6fa8ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.43"/>
+<path d="M807 96 A98 98 0 0 1 1003 96" fill="none" stroke="#6fa8ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"/>
+<circle cx="905" cy="96" r="8" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="30" y="52" font-size="36" fill="#fff" font-weight="700" text-anchor="start">AI in the 6G RAN: the whole story</text>
+<text x="30" y="84" font-size="17" fill="#dbe7f7" font-weight="400" text-anchor="start">What AI does in the radio network, what is proven, and what to research next</text>
+<text x="30" y="107" font-size="14" fill="#dbe7f7" font-weight="400" text-anchor="start">Section numbers point to README.md. December 2026.</text>
+<text x="30" y="154" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">Four things to remember</text>
+<text x="970" y="154" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 1.1</text>
+<rect x="30.0" y="168" width="227.5" height="100" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="60.0" cy="196" r="18" fill="#dce9f9" stroke="none" stroke-width="0"/>
+<line x1="52.0" y1="196" x2="68.0" y2="196" stroke="#12305c" stroke-width="4" stroke-linecap="round" />
+<line x1="60.0" y1="188" x2="60.0" y2="204" stroke="#12305c" stroke-width="4" stroke-linecap="round" />
+<text x="84.0" y="201" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">AI is an add-on</text>
+<text x="44.0" y="234" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">6G must also work</text>
+<text x="44.0" y="254" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">without it</text>
+<rect x="267.5" y="168" width="227.5" height="100" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="297.5" cy="196" r="18" fill="#dce9f9" stroke="none" stroke-width="0"/>
+<path d="M287.5 202 l6 -4 l6 1 l8 -10" fill="none" stroke="#12305c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="321.5" y="201" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Most gains are modest</text>
+<text x="281.5" y="234" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Indoor positioning is the</text>
+<text x="281.5" y="254" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">clear exception</text>
+<rect x="505.0" y="168" width="227.5" height="100" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="535.0" cy="196" r="18" fill="#dce9f9" stroke="none" stroke-width="0"/>
+<path d="M535.0 186 V205 M529.0 205 H541.0 M525.0 190 H545.0 M521.0 199 a4 4 0 0 0 8 0 l-4 -9 z M541.0 199 a4 4 0 0 0 8 0 l-4 -9 z" fill="none" stroke="#12305c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="559.0" y="201" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Baselines matter</text>
+<text x="519.0" y="234" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">A weak one makes</text>
+<text x="519.0" y="254" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">AI look better than it is</text>
+<rect x="742.5" y="168" width="227.5" height="100" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="772.5" cy="196" r="18" fill="#dce9f9" stroke="none" stroke-width="0"/>
+<rect x="762.5" y="198" width="5" height="7" fill="#12305c"/>
+<rect x="769.5" y="193" width="5" height="12" fill="#12305c"/>
+<rect x="776.5" y="187" width="5" height="18" fill="#12305c"/>
+<text x="796.5" y="201" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Real data wins</text>
+<text x="756.5" y="234" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Training only on simulated</text>
+<text x="756.5" y="254" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">data can erase the gain</text>
+<rect x="30" y="290" width="940" height="44" rx="22" fill="#1f6fcb"/>
+<circle cx="54" cy="312" r="16" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="54" y="318" font-size="18" fill="#1f6fcb" font-weight="700" text-anchor="middle">1</text>
+<text x="82" y="319" font-size="20" fill="#fff" font-weight="700" text-anchor="start">The network</text>
+<text x="950" y="318" font-size="15" fill="#fff" font-weight="400" text-anchor="end">Where AI does its work</text>
+<g transform="translate(0,238)">
 <text x="30" y="128" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">Where AI works in the network</text>
 <text x="970" y="128" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Sections 3.1 to 3.10</text>
-<rect x="30" y="142" width="940" height="176" rx="10" fill="#eaf1fa" stroke="#eaf1fa"/>
+<rect x="30" y="142" width="940" height="176" rx="10" fill="url(#sky)" stroke="#cfe0f5"/>
 <line x1="30" y1="290" x2="970" y2="290" stroke="#b9c7d9" stroke-width="3" stroke-linecap="round" />
 <rect x="66" y="222" width="36" height="66" rx="6" fill="#12305c"/><rect x="71" y="230" width="26" height="44" rx="2" fill="#fff"/>
 <circle cx="84" cy="281" r="3" fill="#fff" stroke="none" stroke-width="0"/>
@@ -16,11 +58,11 @@
 <line x1="170" y1="170" x2="170" y2="176" stroke="#12305c" stroke-width="3" stroke-linecap="round" />
 <path d="M283 288 L309 196 L335 288 M290 264 L328 264 M297 238 L321 238 M290 264 L321 238 M328 264 L297 238" fill="none" stroke="#12305c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="309" cy="192" r="7" fill="#12305c" stroke="none" stroke-width="0"/>
-<path d="M293.0 180.0 A20 20 0 0 0 293.0 204.0" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M281.8 171.6 A34 34 0 0 0 281.8 212.4" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M270.6 163.2 A48 48 0 0 0 270.6 220.8" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M325.0 180.0 A20 20 0 0 1 325.0 204.0" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M336.2 171.6 A34 34 0 0 1 336.2 212.4" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M293.0 180.0 A20 20 0 0 0 293.0 204.0" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M281.8 171.6 A34 34 0 0 0 281.8 212.4" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M270.6 163.2 A48 48 0 0 0 270.6 220.8" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M325.0 180.0 A20 20 0 0 1 325.0 204.0" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336.2 171.6 A34 34 0 0 1 336.2 212.4" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="458" y="262" width="84" height="22" rx="4" fill="#12305c"/>
 <circle cx="470" cy="273" r="4" fill="#7fd0a0" stroke="none" stroke-width="0"/>
 <circle cx="482" cy="273" r="4" fill="#fff" stroke="none" stroke-width="0"/>
@@ -55,71 +97,80 @@
 <path d="M552 250 h95" fill="none" stroke="#7f93ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/>
 <path d="M743 250 h79" fill="none" stroke="#7f93ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/>
 <path d="M353 250 h95" fill="none" stroke="#7f93ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/>
-<path d="M118 319 V346" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M112 343 L118 351 L124 343 Z" fill="#257de0" stroke="#257de0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M500 319 V332 H170 V346" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M164 343 L170 351 L176 343 Z" fill="#257de0" stroke="#257de0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M500 319 V332 H381 V346" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M375 343 L381 351 L387 343 Z" fill="#257de0" stroke="#257de0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M691 319 V332 H619 V346" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M613 343 L619 351 L625 343 Z" fill="#257de0" stroke="#257de0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M882 319 V332 H856 V346" fill="none" stroke="#257de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M850 343 L856 351 L862 343 Z" fill="#257de0" stroke="#257de0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="30.0" y="354" width="227.5" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
-<rect x="30.0" y="354" width="227.5" height="8" rx="4" fill="#257de0"/>
+<path d="M118 319 V346" fill="none" stroke="#1f6fcb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M112 343 L118 351 L124 343 Z" fill="#1f6fcb" stroke="#1f6fcb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M500 319 V332 H170 V346" fill="none" stroke="#1f6fcb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M164 343 L170 351 L176 343 Z" fill="#1f6fcb" stroke="#1f6fcb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M500 319 V332 H381 V346" fill="none" stroke="#1f6fcb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M375 343 L381 351 L387 343 Z" fill="#1f6fcb" stroke="#1f6fcb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M691 319 V332 H619 V346" fill="none" stroke="#1f6fcb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M613 343 L619 351 L625 343 Z" fill="#1f6fcb" stroke="#1f6fcb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M882 319 V332 H856 V346" fill="none" stroke="#1f6fcb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M850 343 L856 351 L862 343 Z" fill="#1f6fcb" stroke="#1f6fcb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="30.0" y="354" width="227.5" height="306" rx="10" fill="#fff" stroke="#d5dce6"/>
+<rect x="30.0" y="354" width="227.5" height="8" rx="4" fill="#1f6fcb"/>
 <text x="44.0" y="388" font-size="17" fill="#12305c" font-weight="700" text-anchor="start">Radio signals</text>
 <text x="44.0" y="408" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Layer 1 (PHY)</text>
-<rect x="200.0" y="376" width="8" height="8" fill="#257de0"/>
-<rect x="210.0" y="376" width="8" height="8" fill="#257de0"/>
+<rect x="200.0" y="376" width="8" height="8" fill="#1f6fcb"/>
+<rect x="210.0" y="376" width="8" height="8" fill="#1f6fcb"/>
 <rect x="220.0" y="376" width="8" height="8" fill="#dce9f9"/>
 <rect x="230.0" y="376" width="8" height="8" fill="#dce9f9"/>
 <rect x="200.0" y="386" width="8" height="8" fill="#dce9f9"/>
-<rect x="210.0" y="386" width="8" height="8" fill="#257de0"/>
-<rect x="220.0" y="386" width="8" height="8" fill="#257de0"/>
+<rect x="210.0" y="386" width="8" height="8" fill="#1f6fcb"/>
+<rect x="220.0" y="386" width="8" height="8" fill="#1f6fcb"/>
 <rect x="230.0" y="386" width="8" height="8" fill="#dce9f9"/>
 <rect x="200.0" y="396" width="8" height="8" fill="#dce9f9"/>
 <rect x="210.0" y="396" width="8" height="8" fill="#dce9f9"/>
-<rect x="220.0" y="396" width="8" height="8" fill="#257de0"/>
-<rect x="230.0" y="396" width="8" height="8" fill="#257de0"/>
-<rect x="200.0" y="406" width="8" height="8" fill="#257de0"/>
+<rect x="220.0" y="396" width="8" height="8" fill="#1f6fcb"/>
+<rect x="230.0" y="396" width="8" height="8" fill="#1f6fcb"/>
+<rect x="200.0" y="406" width="8" height="8" fill="#1f6fcb"/>
 <rect x="210.0" y="406" width="8" height="8" fill="#dce9f9"/>
 <rect x="220.0" y="406" width="8" height="8" fill="#dce9f9"/>
-<rect x="230.0" y="406" width="8" height="8" fill="#257de0"/>
+<rect x="230.0" y="406" width="8" height="8" fill="#1f6fcb"/>
 <text x="44.0" y="438" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Clean up signals, compress</text>
 <text x="44.0" y="458" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">channel reports, aim beams,</text>
 <text x="44.0" y="478" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">find positions</text>
 <text x="44.0" y="508" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Typical models</text>
 <text x="44.0" y="528" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">CNN, transformer,</text>
 <text x="44.0" y="547" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">autoencoder</text>
-<text x="44.0" y="568" font-size="14" fill="#16243a" font-weight="400" text-anchor="start"></text>
-<rect x="267.5" y="354" width="227.5" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
-<rect x="267.5" y="354" width="227.5" height="8" rx="4" fill="#257de0"/>
+<text x="44.0" y="572" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Usually runs on</text>
+<text x="44.0" y="591" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">GPU or special chips</text>
+<text x="44.0" y="619" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Status</text>
+<text x="44.0" y="638" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Partly in Release 19</text>
+<rect x="267.5" y="354" width="227.5" height="306" rx="10" fill="#fff" stroke="#d5dce6"/>
+<rect x="267.5" y="354" width="227.5" height="8" rx="4" fill="#1f6fcb"/>
 <text x="281.5" y="388" font-size="17" fill="#12305c" font-weight="700" text-anchor="start">Sharing the radio</text>
 <text x="281.5" y="408" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Layer 2 (MAC)</text>
-<path d="M441.5 390 A17 17 0 0 1 472.5 388" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M474.5 378 L473.5 389 L462.5 387" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M473.5 402 A17 17 0 0 1 442.5 404" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M440.5 414 L441.5 403 L452.5 405" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M441.5 390 A17 17 0 0 1 472.5 388" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M474.5 378 L473.5 389 L462.5 387" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M473.5 402 A17 17 0 0 1 442.5 404" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M440.5 414 L441.5 403 L452.5 405" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 <text x="281.5" y="438" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Choose who gets which</text>
 <text x="281.5" y="458" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">resources, at what rate</text>
 <text x="281.5" y="478" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">and power</text>
 <text x="281.5" y="508" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Typical models</text>
 <text x="281.5" y="528" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Reinforcement</text>
 <text x="281.5" y="547" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">learning</text>
-<text x="281.5" y="568" font-size="14" fill="#16243a" font-weight="400" text-anchor="start"></text>
-<rect x="505.0" y="354" width="227.5" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
-<rect x="505.0" y="354" width="227.5" height="8" rx="4" fill="#257de0"/>
+<text x="281.5" y="572" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Usually runs on</text>
+<text x="281.5" y="591" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">CPU with GPU or NPU</text>
+<text x="281.5" y="619" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Status</text>
+<text x="281.5" y="638" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Each vendor decides</text>
+<rect x="505.0" y="354" width="227.5" height="306" rx="10" fill="#fff" stroke="#d5dce6"/>
+<rect x="505.0" y="354" width="227.5" height="8" rx="4" fill="#1f6fcb"/>
 <text x="519.0" y="388" font-size="17" fill="#12305c" font-weight="700" text-anchor="start">Moving users</text>
 <text x="519.0" y="408" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Layer 3 (RRC)</text>
-<path d="M671.0 408 l9 -14 l8 8 l8 -14" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M696.0 388 l9 6 l10 -14" fill="none" stroke="#257de0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+<path d="M671.0 408 l9 -14 l8 8 l8 -14" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M696.0 388 l9 6 l10 -14" fill="none" stroke="#1f6fcb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
 <text x="519.0" y="438" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Predict handovers</text>
 <text x="519.0" y="458" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">and cell load</text>
 <text x="519.0" y="508" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Typical models</text>
 <text x="519.0" y="528" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">LSTM, transformer</text>
-<text x="519.0" y="568" font-size="14" fill="#16243a" font-weight="400" text-anchor="start"></text>
-<rect x="742.5" y="354" width="227.5" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
-<rect x="742.5" y="354" width="227.5" height="8" rx="4" fill="#257de0"/>
+<text x="519.0" y="572" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Usually runs on</text>
+<text x="519.0" y="591" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">CPU, shared edge GPU</text>
+<text x="519.0" y="619" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Status</text>
+<text x="519.0" y="638" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Partly specified</text>
+<rect x="742.5" y="354" width="227.5" height="306" rx="10" fill="#fff" stroke="#d5dce6"/>
+<rect x="742.5" y="354" width="227.5" height="8" rx="4" fill="#1f6fcb"/>
 <text x="756.5" y="388" font-size="17" fill="#12305c" font-weight="700" text-anchor="start">Network control</text>
 <text x="756.5" y="408" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">RIC and management</text>
 <line x1="914.5" y1="406" x2="932.5" y2="380" stroke="#8fb6ea" stroke-width="3" stroke-linecap="round" />
@@ -127,27 +178,37 @@
 <line x1="914.5" y1="406" x2="930.5" y2="410" stroke="#8fb6ea" stroke-width="3" stroke-linecap="round" />
 <line x1="930.5" y1="410" x2="950.5" y2="404" stroke="#8fb6ea" stroke-width="3" stroke-linecap="round" />
 <line x1="932.5" y1="380" x2="930.5" y2="410" stroke="#8fb6ea" stroke-width="3" stroke-linecap="round" />
-<circle cx="914.5" cy="406" r="6" fill="#257de0" stroke="none" stroke-width="0"/>
-<circle cx="932.5" cy="380" r="6" fill="#257de0" stroke="none" stroke-width="0"/>
-<circle cx="950.5" cy="404" r="6" fill="#257de0" stroke="none" stroke-width="0"/>
-<circle cx="930.5" cy="410" r="6" fill="#257de0" stroke="none" stroke-width="0"/>
+<circle cx="914.5" cy="406" r="6" fill="#1f6fcb" stroke="none" stroke-width="0"/>
+<circle cx="932.5" cy="380" r="6" fill="#1f6fcb" stroke="none" stroke-width="0"/>
+<circle cx="950.5" cy="404" r="6" fill="#1f6fcb" stroke="none" stroke-width="0"/>
+<circle cx="930.5" cy="410" r="6" fill="#1f6fcb" stroke="none" stroke-width="0"/>
 <text x="756.5" y="438" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Steer traffic, save energy,</text>
 <text x="756.5" y="458" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">find faults and attacks</text>
 <text x="756.5" y="508" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Typical models</text>
 <text x="756.5" y="528" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Reinforcement learning,</text>
 <text x="756.5" y="547" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">graph networks, LLMs</text>
-<text x="756.5" y="568" font-size="14" fill="#16243a" font-weight="400" text-anchor="start"></text>
-<path d="M36 610 H956" fill="none" stroke="#12305c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M946 602 L958 610 L946 618" fill="none" stroke="#12305c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="143.0" cy="610" r="7" fill="#fff" stroke="#12305c" stroke-width="4"/>
-<text x="143.0" y="636" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">1 ms or less</text>
-<circle cx="380.5" cy="610" r="7" fill="#fff" stroke="#12305c" stroke-width="4"/>
-<text x="380.5" y="636" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">every slot</text>
-<circle cx="618.0" cy="610" r="7" fill="#fff" stroke="#12305c" stroke-width="4"/>
-<text x="618.0" y="636" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">tens of ms and more</text>
-<circle cx="855.5" cy="610" r="7" fill="#fff" stroke="#12305c" stroke-width="4"/>
-<text x="855.5" y="636" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">10 ms to over 1 s</text>
-<text x="30" y="660" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Time to decide, from fastest to slowest. 6G must also work without AI. Little AI work was found for RLC, PDCP and SDAP (upper Layer 2).</text>
+<text x="756.5" y="572" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Usually runs on</text>
+<text x="756.5" y="591" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">CPU, GPU data centers</text>
+<text x="756.5" y="619" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Status</text>
+<text x="756.5" y="638" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Research and products</text>
+<path d="M36 694 H956" fill="none" stroke="#12305c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M946 686 L958 694 L946 702" fill="none" stroke="#12305c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="143.0" cy="694" r="7" fill="#fff" stroke="#12305c" stroke-width="4"/>
+<text x="143.0" y="720" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">1 ms or less</text>
+<circle cx="380.5" cy="694" r="7" fill="#fff" stroke="#12305c" stroke-width="4"/>
+<text x="380.5" y="720" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">every slot</text>
+<circle cx="618.0" cy="694" r="7" fill="#fff" stroke="#12305c" stroke-width="4"/>
+<text x="618.0" y="720" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">tens of ms and more</text>
+<circle cx="855.5" cy="694" r="7" fill="#fff" stroke="#12305c" stroke-width="4"/>
+<text x="855.5" y="720" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">10 ms to over 1 s</text>
+<text x="30" y="744" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Time to decide, from fastest to slowest. 6G must also work without AI. Little AI work was found for RLC, PDCP and SDAP (upper Layer 2).</text>
+</g>
+<rect x="30" y="1010" width="940" height="44" rx="22" fill="#6b46c1"/>
+<circle cx="54" cy="1032" r="16" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="54" y="1038" font-size="18" fill="#6b46c1" font-weight="700" text-anchor="middle">2</text>
+<text x="82" y="1039" font-size="20" fill="#fff" font-weight="700" text-anchor="start">The models</text>
+<text x="950" y="1038" font-size="15" fill="#fff" font-weight="400" text-anchor="end">How AI is built, checked and trained</text>
+<g transform="translate(0,388)">
 <text x="30" y="700" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">How an AI feature runs</text>
 <text x="485" y="700" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 2.4</text>
 <rect x="30" y="714" width="455" height="236" rx="10" fill="#fff" stroke="#d5dce6"/>
@@ -157,7 +218,7 @@
 <rect x="198" y="734" width="118" height="52" rx="8" fill="#fff" stroke="#12305c" stroke-width="2"/>
 <text x="257.0" y="756.0" font-size="15" fill="#12305c" font-weight="700" text-anchor="middle">Train</text>
 <text x="257.0" y="774.0" font-size="15" fill="#12305c" font-weight="700" text-anchor="middle">the model</text>
-<rect x="350" y="734" width="118" height="52" rx="8" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<rect x="350" y="734" width="118" height="52" rx="8" fill="#6b46c1" stroke="#6b46c1" stroke-width="2"/>
 <text x="409.0" y="756.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Run</text>
 <text x="409.0" y="774.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">the model</text>
 <rect x="350" y="844" width="118" height="52" rx="8" fill="#fff" stroke="#12305c" stroke-width="2"/>
@@ -190,7 +251,7 @@
 <rect x="533" y="750" width="28" height="48" rx="5" fill="#12305c"/><rect x="537" y="756" width="20" height="31" fill="#fff"/>
 <path d="M925 798 L938 756 L951 798 M929 784 H947" fill="none" stroke="#12305c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="938" cy="754" r="5" fill="#12305c" stroke="none" stroke-width="0"/>
-<rect x="820" y="754" width="92" height="38" rx="8" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<rect x="820" y="754" width="92" height="38" rx="8" fill="#6b46c1" stroke="#6b46c1" stroke-width="2"/>
 <text x="866.0" y="778.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">AI model</text>
 <line x1="574" y1="773" x2="808.0" y2="773.0" stroke="#12305c" stroke-width="3" stroke-linecap="round" />
 <path d="M816 773 L806.0 779.0 L806.0 767.0 Z" fill="#12305c" stroke="#12305c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
@@ -200,33 +261,128 @@
 <rect x="533" y="860" width="28" height="48" rx="5" fill="#12305c"/><rect x="537" y="866" width="20" height="31" fill="#fff"/>
 <path d="M925 908 L938 866 L951 908 M929 894 H947" fill="none" stroke="#12305c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="938" cy="864" r="5" fill="#12305c" stroke="none" stroke-width="0"/>
-<rect x="572" y="864" width="92" height="38" rx="8" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<rect x="572" y="864" width="92" height="38" rx="8" fill="#6b46c1" stroke="#6b46c1" stroke-width="2"/>
 <text x="618.0" y="888.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Encoder</text>
-<rect x="820" y="864" width="92" height="38" rx="8" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<rect x="820" y="864" width="92" height="38" rx="8" fill="#6b46c1" stroke="#6b46c1" stroke-width="2"/>
 <text x="866.0" y="888.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Decoder</text>
 <line x1="674" y1="883" x2="808.0" y2="883.0" stroke="#12305c" stroke-width="3" stroke-linecap="round" />
 <path d="M816 883 L806.0 889.0 L806.0 877.0 Z" fill="#12305c" stroke="#12305c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
 <text x="743" y="875" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="middle">short code</text>
 <text x="531" y="930" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Release 20, due March 2027. Example: CSI compression</text>
 <line x1="531" y1="831" x2="954" y2="831" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+</g>
+<text x="30" y="1376" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">How the models learn</text>
+<text x="970" y="1376" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 3.10</text>
+<rect x="30.0" y="1390" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="44.0" y="1412" font-size="16" fill="#12305c" font-weight="700" text-anchor="start">From known answers</text>
+<text x="44.0" y="1433" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Supervised learning.</text>
+<text x="44.0" y="1451" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Needs labeled data</text>
+<text x="44.0" y="1478" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Used for</text>
+<text x="44.0" y="1497" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Receivers, beams, positions</text>
+<rect x="267.5" y="1390" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="281.5" y="1412" font-size="16" fill="#12305c" font-weight="700" text-anchor="start">By trial and reward</text>
+<text x="281.5" y="1433" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Reinforcement learning.</text>
+<text x="281.5" y="1451" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Trials can harm live users</text>
+<text x="281.5" y="1478" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Used for</text>
+<text x="281.5" y="1497" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Scheduling, traffic steering</text>
+<rect x="505.0" y="1390" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="519.0" y="1412" font-size="16" fill="#12305c" font-weight="700" text-anchor="start">Together, data kept local</text>
+<text x="519.0" y="1433" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Federated learning. Sites</text>
+<text x="519.0" y="1451" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">share only model updates</text>
+<text x="519.0" y="1478" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Used for</text>
+<text x="519.0" y="1497" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">CSI and attack detection</text>
+<rect x="742.5" y="1390" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="756.5" y="1412" font-size="16" fill="#12305c" font-weight="700" text-anchor="start">From past data</text>
+<text x="756.5" y="1433" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Offline learning. Depends</text>
+<text x="756.5" y="1451" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">on how logs were made</text>
+<text x="756.5" y="1478" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="start">Used for</text>
+<text x="756.5" y="1497" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Scheduling, traffic steering</text>
+<rect x="30" y="1534" width="940" height="44" rx="22" fill="#0b7a75"/>
+<circle cx="54" cy="1556" r="16" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="54" y="1562" font-size="18" fill="#0b7a75" font-weight="700" text-anchor="middle">3</text>
+<text x="82" y="1563" font-size="20" fill="#fff" font-weight="700" text-anchor="start">The evidence</text>
+<text x="950" y="1562" font-size="15" fill="#fff" font-weight="400" text-anchor="end">What has been shown, and what has not</text>
+<text x="30" y="1610" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">What AI gained in tests</text>
+<text x="970" y="1610" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 4, mostly one vendor</text>
+<rect x="30" y="1624" width="180" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="42" y="1648" font-size="15" fill="#4d5b70" font-weight="700" text-anchor="start">Find position</text>
+<text x="42" y="1676" font-size="18" fill="#0b7a75" font-weight="700" text-anchor="start">about 9 m to 6 cm</text>
+<text x="42" y="1696" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">error, indoor factory</text>
+<text x="42" y="1723" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Non-AI</text>
+<path d="M92 1711 H192.0 a4 4 0 0 1 4 4 V1722 a4 4 0 0 1 -4 4 H92 Z" fill="#9aa6b5"/>
+<text x="42" y="1747" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">AI</text>
+<path d="M92 1735 H93.0 a4 4 0 0 1 4 4 V1746 a4 4 0 0 1 -4 4 H92 Z" fill="#0b7a75"/>
+<line x1="42" y1="1766" x2="198" y2="1766" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<text x="42" y="1787" font-size="14" fill="#a33a12" font-weight="700" text-anchor="start">But</text>
+<text x="42" y="1807" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Gets worse in a</text>
+<text x="42" y="1826" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">new layout</text>
+<rect x="220" y="1624" width="180" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="232" y="1648" font-size="15" fill="#4d5b70" font-weight="700" text-anchor="start">Fewer pilots</text>
+<text x="232" y="1676" font-size="18" fill="#0b7a75" font-weight="700" text-anchor="start">10% to 1%</text>
+<text x="232" y="1696" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">of radio resources</text>
+<text x="232" y="1723" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Non-AI</text>
+<path d="M282 1711 H382.0 a4 4 0 0 1 4 4 V1722 a4 4 0 0 1 -4 4 H282 Z" fill="#9aa6b5"/>
+<text x="232" y="1747" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">AI</text>
+<path d="M282 1735 H288.4 a4 4 0 0 1 4 4 V1746 a4 4 0 0 1 -4 4 H282 Z" fill="#0b7a75"/>
+<line x1="232" y1="1766" x2="388" y2="1766" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<text x="232" y="1787" font-size="14" fill="#a33a12" font-weight="700" text-anchor="start">But</text>
+<text x="232" y="1807" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Peak speed rises</text>
+<text x="232" y="1826" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">only about 6%</text>
+<rect x="410" y="1624" width="180" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="422" y="1648" font-size="15" fill="#4d5b70" font-weight="700" text-anchor="start">Clean uplink</text>
+<text x="422" y="1676" font-size="18" fill="#0b7a75" font-weight="700" text-anchor="start">+55%</text>
+<text x="422" y="1696" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">speed over non-AI fix</text>
+<text x="422" y="1723" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Non-AI</text>
+<path d="M472 1711 H534.5 a4 4 0 0 1 4 4 V1722 a4 4 0 0 1 -4 4 H472 Z" fill="#9aa6b5"/>
+<text x="422" y="1747" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">AI</text>
+<path d="M472 1735 H572.0 a4 4 0 0 1 4 4 V1746 a4 4 0 0 1 -4 4 H472 Z" fill="#0b7a75"/>
+<line x1="422" y1="1766" x2="578" y2="1766" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<text x="422" y="1787" font-size="14" fill="#a33a12" font-weight="700" text-anchor="start">But</text>
+<text x="422" y="1807" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Only at high signal</text>
+<text x="422" y="1826" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">quality</text>
+<rect x="600" y="1624" width="180" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="612" y="1648" font-size="15" fill="#4d5b70" font-weight="700" text-anchor="start">Aim beams</text>
+<text x="612" y="1676" font-size="18" fill="#0b7a75" font-weight="700" text-anchor="start">+5 to 10%</text>
+<text x="612" y="1696" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">downlink speed</text>
+<text x="612" y="1723" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Non-AI</text>
+<path d="M662 1711 H754.7 a4 4 0 0 1 4 4 V1722 a4 4 0 0 1 -4 4 H662 Z" fill="#9aa6b5"/>
+<text x="612" y="1747" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">AI</text>
+<path d="M662 1735 H762.0 a4 4 0 0 1 4 4 V1746 a4 4 0 0 1 -4 4 H662 Z" fill="#0b7a75"/>
+<line x1="612" y1="1766" x2="768" y2="1766" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<text x="612" y="1787" font-size="14" fill="#a33a12" font-weight="700" text-anchor="start">But</text>
+<text x="612" y="1807" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Little gain over</text>
+<text x="612" y="1826" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">best products</text>
+<rect x="790" y="1624" width="180" height="222" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="802" y="1648" font-size="15" fill="#4d5b70" font-weight="700" text-anchor="start">Learn the channel</text>
+<text x="802" y="1676" font-size="18" fill="#0b7a75" font-weight="700" text-anchor="start">Best practical</text>
+<text x="802" y="1696" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">when real data is used</text>
+<text x="802" y="1723" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Real data</text>
+<text x="958" y="1723" font-size="14" fill="#0b7a75" font-weight="700" text-anchor="end">better</text>
+<text x="802" y="1747" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Simulated</text>
+<text x="958" y="1747" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">same</text>
+<line x1="802" y1="1766" x2="958" y2="1766" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<text x="802" y="1787" font-size="14" fill="#a33a12" font-weight="700" text-anchor="start">But</text>
+<text x="802" y="1807" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">No gain if trained on</text>
+<text x="802" y="1826" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">simulated data</text>
+<g transform="translate(0,890)">
 <text x="30" y="990" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">How big is the step from 5G?</text>
 <text x="485" y="990" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 1.2</text>
 <rect x="30" y="1004" width="455" height="306" rx="10" fill="#fff" stroke="#d5dce6"/>
 <text x="46" y="1030" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Formal 6G minimum compared with 5G (5G = 1)</text>
 <text x="194" y="1064" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Bandwidth</text>
-<path d="M202 1048 H430 a4 4 0 0 1 4 4 V1066 a4 4 0 0 1 -4 4 H202 Z" fill="#257de0"/>
+<path d="M202 1048 H430 a4 4 0 0 1 4 4 V1066 a4 4 0 0 1 -4 4 H202 Z" fill="#0b7a75"/>
 <text x="442" y="1064" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">4x</text>
 <text x="194" y="1099" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Indoor area capacity</text>
-<path d="M202 1083 H430 a4 4 0 0 1 4 4 V1101 a4 4 0 0 1 -4 4 H202 Z" fill="#257de0"/>
+<path d="M202 1083 H430 a4 4 0 0 1 4 4 V1101 a4 4 0 0 1 -4 4 H202 Z" fill="#0b7a75"/>
 <text x="442" y="1099" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">4x</text>
 <text x="194" y="1134" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Dense urban user rate</text>
-<path d="M202 1118 H372 a4 4 0 0 1 4 4 V1136 a4 4 0 0 1 -4 4 H202 Z" fill="#257de0"/>
+<path d="M202 1118 H372 a4 4 0 0 1 4 4 V1136 a4 4 0 0 1 -4 4 H202 Z" fill="#0b7a75"/>
 <text x="384" y="1134" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">3x</text>
 <text x="194" y="1169" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Peak spectral efficiency</text>
-<path d="M202 1153 H314 a4 4 0 0 1 4 4 V1171 a4 4 0 0 1 -4 4 H202 Z" fill="#257de0"/>
+<path d="M202 1153 H314 a4 4 0 0 1 4 4 V1171 a4 4 0 0 1 -4 4 H202 Z" fill="#0b7a75"/>
 <text x="326" y="1169" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">2x</text>
 <text x="194" y="1204" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Peak data rate</text>
-<path d="M202 1188 H302.4 a4 4 0 0 1 4 4 V1206 a4 4 0 0 1 -4 4 H202 Z" fill="#257de0"/>
+<path d="M202 1188 H302.4 a4 4 0 0 1 4 4 V1206 a4 4 0 0 1 -4 4 H202 Z" fill="#0b7a75"/>
 <text x="314.4" y="1204" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">1.8x</text>
 <text x="194" y="1239" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Latency</text>
 <path d="M202 1223 H256 a4 4 0 0 1 4 4 V1241 a4 4 0 0 1 -4 4 H202 Z" fill="#9aa6b5"/>
@@ -314,42 +470,68 @@
 <path d="M632 1196 H781.36 a4 4 0 0 1 4 4 V1212 a4 4 0 0 1 -4 4 H632 Z" fill="#9aa6b5"/>
 <text x="793.36" y="1212" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">21.3%</text>
 <text x="622" y="1239" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">With AI</text>
-<path d="M632 1223 H819.52 a4 4 0 0 1 4 4 V1239 a4 4 0 0 1 -4 4 H632 Z" fill="#257de0"/>
+<path d="M632 1223 H819.52 a4 4 0 0 1 4 4 V1239 a4 4 0 0 1 -4 4 H632 Z" fill="#0b7a75"/>
 <text x="831.52" y="1239" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">26.6%</text>
 <text x="622" y="1266" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Advanced AI</text>
-<path d="M632 1250 H874.24 a4 4 0 0 1 4 4 V1266 a4 4 0 0 1 -4 4 H632 Z" fill="#257de0"/>
+<path d="M632 1250 H874.24 a4 4 0 0 1 4 4 V1266 a4 4 0 0 1 -4 4 H632 Z" fill="#0b7a75"/>
 <text x="886.24" y="1266" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">34.2%</text>
 <text x="531" y="1297" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">AI added 5 to 13 points, not the full 27 to 34%.</text>
-<text x="30" y="1354" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">Keeping it secure</text>
-<text x="970" y="1354" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Sections 3.9, 3.10 and 7.3</text>
-<rect x="30.0" y="1368" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
-<circle cx="62.0" cy="1400" r="20" fill="#dce9f9" stroke="none" stroke-width="0"/>
-<rect x="53.0" y="1397" width="18" height="13" rx="2" fill="#12305c"/>
-<path d="M57.0 1397 v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#12305c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<text x="90.0" y="1405" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Encrypt the link</text>
-<text x="44.0" y="1446" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">256-bit AES and SNOW 5G</text>
-<text x="44.0" y="1466" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">(interim 3GPP choice)</text>
-<rect x="267.5" y="1368" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
-<circle cx="299.5" cy="1400" r="20" fill="#dce9f9" stroke="none" stroke-width="0"/>
-<circle cx="297.5" cy="1398" r="7" fill="none" stroke="#12305c" stroke-width="3"/>
-<line x1="303.5" y1="1404" x2="309.5" y2="1410" stroke="#12305c" stroke-width="4" stroke-linecap="round" />
-<text x="327.5" y="1405" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Detect attacks with AI</text>
-<text x="281.5" y="1446" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Jamming, false base</text>
-<text x="281.5" y="1466" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">stations, signaling attacks</text>
-<rect x="505.0" y="1368" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
-<circle cx="537.0" cy="1400" r="20" fill="#dce9f9" stroke="none" stroke-width="0"/>
-<path d="M537.0 1388 l10 4 v7 q0 8 -10 13 q-10 -5 -10 -13 v-7 z" fill="#12305c" stroke="#12305c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M533.0 1400 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<text x="565.0" y="1405" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Protect the AI itself</text>
-<text x="519.0" y="1446" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Against changed inputs</text>
-<text x="519.0" y="1466" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">and poisoned training</text>
-<rect x="742.5" y="1368" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
-<circle cx="774.5" cy="1400" r="20" fill="#dce9f9" stroke="none" stroke-width="0"/>
-<circle cx="765.5" cy="1407" r="4" fill="#12305c" stroke="none" stroke-width="0"/>
-<path d="M769.5 1403 L778.5 1388 L786.5 1398 Z" fill="#257de0" stroke="#257de0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="802.5" y="1405" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Secure the beams</text>
-<text x="756.5" y="1446" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Track eavesdroppers by</text>
-<text x="756.5" y="1466" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">radar (research only)</text>
+</g>
+<text x="30" y="2240" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">Saving energy: how deep to sleep?</text>
+<text x="485" y="2240" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 3.6</text>
+<rect x="30" y="2254" width="455" height="236" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="46" y="2280" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">AI predicts traffic, picks the mode and wakes in time</text>
+<rect x="46" y="2418" width="81" height="26" rx="4" fill="#0b7a75" fill-opacity="0.35"/>
+<text x="86.5" y="2411" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">1 symbol</text>
+<text x="86.5" y="2462" font-size="14" fill="#16243a" font-weight="400" text-anchor="middle">Micro</text>
+<rect x="131" y="2392" width="81" height="52" rx="4" fill="#0b7a75" fill-opacity="0.5125"/>
+<text x="171.5" y="2385" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">ms</text>
+<text x="171.5" y="2462" font-size="14" fill="#16243a" font-weight="400" text-anchor="middle">Light</text>
+<rect x="216" y="2366" width="81" height="78" rx="4" fill="#0b7a75" fill-opacity="0.675"/>
+<text x="256.5" y="2359" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">10s of ms</text>
+<text x="256.5" y="2462" font-size="14" fill="#16243a" font-weight="400" text-anchor="middle">Deep</text>
+<rect x="301" y="2340" width="81" height="104" rx="4" fill="#0b7a75" fill-opacity="0.8375"/>
+<text x="341.5" y="2333" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">s to min</text>
+<text x="341.5" y="2462" font-size="14" fill="#16243a" font-weight="400" text-anchor="middle">Carrier off</text>
+<rect x="386" y="2314" width="81" height="130" rx="4" fill="#0b7a75" fill-opacity="1.0"/>
+<text x="426.5" y="2307" font-size="14" fill="#12305c" font-weight="700" text-anchor="middle">minutes</text>
+<text x="426.5" y="2462" font-size="14" fill="#16243a" font-weight="400" text-anchor="middle">Hibernate</text>
+<text x="46" y="2480" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Higher step: more saved, slower to wake (not to scale)</text>
+<text x="515" y="2240" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">AI in daily operations</text>
+<text x="970" y="2240" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 3.5</text>
+<rect x="515" y="2254" width="455" height="236" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="531" y="2280" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Best results reported by single studies</text>
+<circle cx="537" cy="2303" r="5" fill="#0b7a75" stroke="none" stroke-width="0"/>
+<text x="551" y="2308" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Predict faults</text>
+<text x="954" y="2308" font-size="16" fill="#0b7a75" font-weight="700" text-anchor="end">over 98%</text>
+<text x="858" y="2308" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="end">accuracy</text>
+<line x1="531" y1="2319" x2="954" y2="2319" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<circle cx="537" cy="2334" r="5" fill="#0b7a75" stroke="none" stroke-width="0"/>
+<text x="551" y="2339" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Spot flooding attacks</text>
+<text x="954" y="2339" font-size="16" fill="#0b7a75" font-weight="700" text-anchor="end">over 98.8%</text>
+<text x="858" y="2339" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="end">accuracy</text>
+<line x1="531" y1="2350" x2="954" y2="2350" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<circle cx="537" cy="2365" r="5" fill="#0b7a75" stroke="none" stroke-width="0"/>
+<text x="551" y="2370" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Find conflicts between apps</text>
+<text x="954" y="2370" font-size="16" fill="#0b7a75" font-weight="700" text-anchor="end">over 98%</text>
+<text x="858" y="2370" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="end">F1 score</text>
+<line x1="531" y1="2381" x2="954" y2="2381" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<circle cx="537" cy="2396" r="5" fill="#0b7a75" stroke="none" stroke-width="0"/>
+<text x="551" y="2401" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Forecast slice demand</text>
+<text x="954" y="2401" font-size="16" fill="#0b7a75" font-weight="700" text-anchor="end">up to 91%</text>
+<text x="858" y="2401" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="end">accuracy</text>
+<line x1="531" y1="2412" x2="954" y2="2412" stroke="#d5dce6" stroke-width="1" stroke-linecap="round" />
+<circle cx="537" cy="2427" r="5" fill="#0b7a75" stroke="none" stroke-width="0"/>
+<text x="551" y="2432" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Steer traffic</text>
+<text x="954" y="2432" font-size="16" fill="#0b7a75" font-weight="700" text-anchor="end">up to +50%</text>
+<text x="858" y="2432" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="end">throughput, simulated</text>
+<text x="531" y="2466" font-size="14" fill="#12305c" font-weight="700" text-anchor="start">Faults are rare: also check false alarms per day.</text>
+<rect x="30" y="2512" width="940" height="44" rx="22" fill="#b4500b"/>
+<circle cx="54" cy="2534" r="16" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="54" y="2540" font-size="18" fill="#b4500b" font-weight="700" text-anchor="middle">4</text>
+<text x="82" y="2541" font-size="20" fill="#fff" font-weight="700" text-anchor="start">The road to 6G</text>
+<text x="950" y="2540" font-size="15" fill="#fff" font-weight="400" text-anchor="end">Dates, standards, hardware and security</text>
+<g transform="translate(0,1064)">
 <text x="30" y="1524" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">When it happens</text>
 <text x="970" y="1524" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 5</text>
 <text x="210" y="1524" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">(not to scale)</text>
@@ -378,14 +560,162 @@
 <text x="920" y="1611" font-size="15" fill="#12305c" font-weight="700" text-anchor="middle">About 2030</text>
 <text x="920" y="1630" font-size="14" fill="#16243a" font-weight="400" text-anchor="middle">Commercial</text>
 <text x="920" y="1648" font-size="14" fill="#16243a" font-weight="400" text-anchor="middle">deployment</text>
-<path d="M213.4736842105263 1558 h16 l-8 12 z" fill="#257de0" stroke="#257de0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M213.4736842105263 1558 h16 l-8 12 z" fill="#b4500b" stroke="#b4500b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
 <text x="235.4736842105263" y="1566" font-size="14" fill="#12305c" font-weight="700" text-anchor="start">We are here (Dec 2026)</text>
+</g>
+<text x="30" y="2752" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">What each release adds</text>
+<text x="485" y="2752" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Sections 5.1 to 5.3</text>
+<rect x="30" y="2766" width="455" height="250" rx="10" fill="#fff" stroke="#d5dce6"/>
+<rect x="46" y="2782" width="56" height="60" rx="8" fill="#12305c"/>
+<text x="74" y="2805" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">Rel.</text>
+<text x="74" y="2828" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">19</text>
+<text x="116" y="2798" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Done: one-sided AI for 5G</text>
+<text x="116" y="2818" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Beam management, positioning,</text>
+<text x="116" y="2837" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">channel prediction</text>
+<rect x="46" y="2858" width="56" height="60" rx="8" fill="#b4500b"/>
+<text x="74" y="2881" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">Rel.</text>
+<text x="74" y="2904" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">20</text>
+<text x="116" y="2874" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Now: two-sided AI, and the 6G study</text>
+<text x="116" y="2894" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Compressed channel reports;</text>
+<text x="116" y="2913" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">which AI belongs in 6G?</text>
+<rect x="46" y="2934" width="56" height="60" rx="8" fill="#12305c"/>
+<text x="74" y="2957" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">Rel.</text>
+<text x="74" y="2980" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">21</text>
+<text x="116" y="2950" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Next: first 6G specifications</text>
+<text x="116" y="2970" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">AI and sensing are studied;</text>
+<text x="116" y="2989" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">final scope is not settled</text>
+<text x="515" y="2752" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">Which AI ideas lead for 6G?</text>
+<text x="970" y="2752" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 5.6</text>
+<rect x="515" y="2766" width="455" height="250" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="531" y="2792" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Companies with early results (studied, not selected)</text>
+<text x="744" y="2821" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Fewer channel signals (CSI-RS)</text>
+<path d="M752 2806 H920.8 a4 4 0 0 1 4 4 V2820 a4 4 0 0 1 -4 4 H752 Z" fill="#b4500b"/>
+<text x="932.8" y="2821" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">24</text>
+<text x="744" y="2851" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Fewer pilots (DMRS)</text>
+<path d="M752 2836 H913.6 a4 4 0 0 1 4 4 V2850 a4 4 0 0 1 -4 4 H752 Z" fill="#b4500b"/>
+<text x="925.6" y="2851" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">23</text>
+<text x="744" y="2881" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Compressed channel reports</text>
+<path d="M752 2866 H841.6 a4 4 0 0 1 4 4 V2880 a4 4 0 0 1 -4 4 H752 Z" fill="#b4500b"/>
+<text x="853.6" y="2881" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">13</text>
+<text x="744" y="2911" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Wider beam management</text>
+<path d="M752 2896 H841.6 a4 4 0 0 1 4 4 V2910 a4 4 0 0 1 -4 4 H752 Z" fill="#b4500b"/>
+<text x="853.6" y="2911" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">13</text>
+<text x="744" y="2941" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Serving AI traffic</text>
+<path d="M752 2926 H805.6 a4 4 0 0 1 4 4 V2940 a4 4 0 0 1 -4 4 H752 Z" fill="#b4500b"/>
+<text x="817.6" y="2941" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">8</text>
+<text x="744" y="2971" font-size="14" fill="#16243a" font-weight="400" text-anchor="end">Learned modulation</text>
+<path d="M752 2956 H791.2 a4 4 0 0 1 4 4 V2970 a4 4 0 0 1 -4 4 H752 Z" fill="#b4500b"/>
+<text x="803.2" y="2971" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">6</text>
+<text x="531" y="3004" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">6 of 17 categories shown.</text>
+<text x="30" y="3056" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">What hardware does it need?</text>
+<text x="485" y="3056" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 6</text>
+<rect x="30" y="3070" width="455" height="236" rx="10" fill="#fff" stroke="#d5dce6"/>
+<text x="46" y="3098" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Radio sites are mostly idle</text>
+<rect x="46" y="3110" width="17" height="26" rx="3" fill="#b4500b"/>
+<rect x="67" y="3110" width="17" height="26" rx="3" fill="#b4500b"/>
+<rect x="88" y="3110" width="17" height="26" rx="3" fill="#b4500b"/>
+<rect x="109" y="3110" width="17" height="26" rx="3" fill="#b4500b"/>
+<rect x="130" y="3110" width="17" height="26" rx="3" fill="#b4500b"/>
+<rect x="151" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="172" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="193" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="214" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="235" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="256" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="277" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="298" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="319" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="340" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="361" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="382" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="403" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="424" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<rect x="445" y="3110" width="17" height="26" rx="3" fill="#dfe4ec"/>
+<text x="46" y="3156" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">Average use is below 25% (vendor figure)</text>
+<text x="46" y="3188" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">So radio and AI can share one machine</text>
+<rect x="46" y="3200" width="170" height="34" rx="5" fill="#12305c"/>
+<text x="131.0" y="3222" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">Radio processing</text>
+<rect x="220" y="3200" width="130" height="34" rx="5" fill="#b4500b"/>
+<text x="285.0" y="3222" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">AI for radio</text>
+<rect x="354" y="3200" width="115" height="34" rx="5" fill="#dfe4ec"/>
+<text x="411.5" y="3222" font-size="14" fill="#16243a" font-weight="700" text-anchor="middle">Other AI</text>
+<text x="46" y="3258" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">One GPU system ran 20 cells at over 36 Gbit/s in</text>
+<text x="46" y="3277" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">under 10 ms (reported by the vendor)</text>
+<text x="515" y="3056" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">What can go wrong, and the fix</text>
+<text x="970" y="3056" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 7</text>
+<rect x="515" y="3070" width="455" height="236" rx="10" fill="#fff" stroke="#d5dce6"/>
+<rect x="531" y="3082" width="190" height="46" rx="7" fill="#fdeee6"/><rect x="764" y="3082" width="190" height="46" rx="7" fill="#e3f3ea"/>
+<text x="543" y="3102" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Conditions change</text>
+<text x="543" y="3120" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">new sites, speeds</text>
+<line x1="727" y1="3105" x2="752.0" y2="3105.0" stroke="#12305c" stroke-width="3" stroke-linecap="round" />
+<path d="M760 3105 L750.0 3111.0 L750.0 3099.0 Z" fill="#12305c" stroke="#12305c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="776" y="3102" font-size="14" fill="#16243a" font-weight="700" text-anchor="start">Monitor, retrain,</text>
+<text x="776" y="3120" font-size="14" fill="#16243a" font-weight="700" text-anchor="start">or fall back</text>
+<rect x="531" y="3137" width="190" height="46" rx="7" fill="#fdeee6"/><rect x="764" y="3137" width="190" height="46" rx="7" fill="#e3f3ea"/>
+<text x="543" y="3157" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Vendors must match</text>
+<text x="543" y="3175" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">two-sided models</text>
+<line x1="727" y1="3160" x2="752.0" y2="3160.0" stroke="#12305c" stroke-width="3" stroke-linecap="round" />
+<path d="M760 3160 L750.0 3166.0 L750.0 3154.0 Z" fill="#12305c" stroke="#12305c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="776" y="3157" font-size="14" fill="#16243a" font-weight="700" text-anchor="start">Model IDs and</text>
+<text x="776" y="3175" font-size="14" fill="#16243a" font-weight="700" text-anchor="start">shared data</text>
+<rect x="531" y="3192" width="190" height="46" rx="7" fill="#fdeee6"/><rect x="764" y="3192" width="190" height="46" rx="7" fill="#e3f3ea"/>
+<text x="543" y="3212" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">AI uses energy</text>
+<text x="543" y="3230" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">may exceed savings</text>
+<line x1="727" y1="3215" x2="752.0" y2="3215.0" stroke="#12305c" stroke-width="3" stroke-linecap="round" />
+<path d="M760 3215 L750.0 3221.0 L750.0 3209.0 Z" fill="#12305c" stroke="#12305c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="776" y="3212" font-size="14" fill="#16243a" font-weight="700" text-anchor="start">Smaller, simpler</text>
+<text x="776" y="3230" font-size="14" fill="#16243a" font-weight="700" text-anchor="start">models</text>
+<rect x="531" y="3247" width="190" height="46" rx="7" fill="#fdeee6"/><rect x="764" y="3247" width="190" height="46" rx="7" fill="#e3f3ea"/>
+<text x="543" y="3267" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Attackers fool AI</text>
+<text x="543" y="3285" font-size="14" fill="#16243a" font-weight="400" text-anchor="start">false radio signals</text>
+<line x1="727" y1="3270" x2="752.0" y2="3270.0" stroke="#12305c" stroke-width="3" stroke-linecap="round" />
+<path d="M760 3270 L750.0 3276.0 L750.0 3264.0 Z" fill="#12305c" stroke="#12305c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="776" y="3267" font-size="14" fill="#16243a" font-weight="700" text-anchor="start">Train with attacks,</text>
+<text x="776" y="3285" font-size="14" fill="#16243a" font-weight="700" text-anchor="start">verify signals</text>
+<g transform="translate(0,1988)">
+<text x="30" y="1354" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">Keeping it secure</text>
+<text x="970" y="1354" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Sections 3.9, 3.10 and 7.3</text>
+<rect x="30.0" y="1368" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="62.0" cy="1400" r="20" fill="#fbe8da" stroke="none" stroke-width="0"/>
+<rect x="53.0" y="1397" width="18" height="13" rx="2" fill="#12305c"/>
+<path d="M57.0 1397 v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#12305c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="90.0" y="1405" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Encrypt the link</text>
+<text x="44.0" y="1446" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">256-bit AES and SNOW 5G</text>
+<text x="44.0" y="1466" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">(interim 3GPP choice)</text>
+<rect x="267.5" y="1368" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="299.5" cy="1400" r="20" fill="#fbe8da" stroke="none" stroke-width="0"/>
+<circle cx="297.5" cy="1398" r="7" fill="none" stroke="#12305c" stroke-width="3"/>
+<line x1="303.5" y1="1404" x2="309.5" y2="1410" stroke="#12305c" stroke-width="4" stroke-linecap="round" />
+<text x="327.5" y="1405" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Detect attacks with AI</text>
+<text x="281.5" y="1446" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Jamming, false base</text>
+<text x="281.5" y="1466" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">stations, signaling attacks</text>
+<rect x="505.0" y="1368" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="537.0" cy="1400" r="20" fill="#fbe8da" stroke="none" stroke-width="0"/>
+<path d="M537.0 1388 l10 4 v7 q0 8 -10 13 q-10 -5 -10 -13 v-7 z" fill="#12305c" stroke="#12305c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M533.0 1400 l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="565.0" y="1405" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Protect the AI itself</text>
+<text x="519.0" y="1446" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Against changed inputs</text>
+<text x="519.0" y="1466" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">and poisoned training</text>
+<rect x="742.5" y="1368" width="227.5" height="122" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="774.5" cy="1400" r="20" fill="#fbe8da" stroke="none" stroke-width="0"/>
+<circle cx="765.5" cy="1407" r="4" fill="#12305c" stroke="none" stroke-width="0"/>
+<path d="M769.5 1403 L778.5 1388 L786.5 1398 Z" fill="#b4500b" stroke="#b4500b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="802.5" y="1405" font-size="15" fill="#12305c" font-weight="700" text-anchor="start">Secure the beams</text>
+<text x="756.5" y="1446" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Track eavesdroppers by</text>
+<text x="756.5" y="1466" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">radar (research only)</text>
+</g>
+<rect x="30" y="3500" width="940" height="44" rx="22" fill="#1f6fcb"/>
+<circle cx="54" cy="3522" r="16" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="54" y="3528" font-size="18" fill="#1f6fcb" font-weight="700" text-anchor="middle">5</text>
+<text x="82" y="3529" font-size="20" fill="#fff" font-weight="700" text-anchor="start">Your research</text>
+<text x="950" y="3528" font-size="15" fill="#fff" font-weight="400" text-anchor="end">From one use case to a published result</text>
+<g transform="translate(0,1884)">
 <text x="30" y="1692" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">How to research it</text>
-<text x="970" y="1692" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 8, with 10 open questions</text>
+<text x="970" y="1692" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 8.1</text>
 <path d="M30.0 1706 H167.0 L183.0 1741.0 L167.0 1776 H30.0 Z" fill="#12305c" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
 <text x="102.5" y="1737" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Pick one</text>
 <text x="102.5" y="1756" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">use case</text>
-<path d="M187.4 1706 H324.4 L340.4 1741.0 L324.4 1776 H187.4 L203.4 1741.0 Z" fill="#257de0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M187.4 1706 H324.4 L340.4 1741.0 L324.4 1776 H187.4 L203.4 1741.0 Z" fill="#1f6fcb" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
 <text x="265.9" y="1737" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Build a strong</text>
 <text x="265.9" y="1756" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">non-AI baseline</text>
 <path d="M344.8 1706 H481.8 L497.8 1741.0 L481.8 1776 H344.8 L360.8 1741.0 Z" fill="#12305c" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
@@ -400,5 +730,41 @@
 <path d="M817.0 1706 H954.0 L970.0 1741.0 L954.0 1776 H817.0 L833.0 1741.0 Z" fill="#12305c" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
 <text x="895.5" y="1737" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">Publish, even</text>
 <text x="895.5" y="1756" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">if it fails</text>
-<text x="30" y="1804" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Independent research summary, not a 3GPP, ITU-R or vendor publication. Sources and limits are in README.md.</text>
+</g>
+<text x="30" y="3700" font-size="20" fill="#12305c" font-weight="700" text-anchor="start">Ten open questions</text>
+<text x="970" y="3700" font-size="14" fill="#4d5b70" font-weight="700" text-anchor="end">Section 8.2</text>
+<rect x="30" y="3714" width="940" height="208" rx="10" fill="#fff" stroke="#d5dce6"/>
+<circle cx="58" cy="3740" r="12" fill="#1f6fcb" stroke="none" stroke-width="0"/>
+<text x="58" y="3745" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="80" y="3745" font-size="15" fill="#16243a" font-weight="700" text-anchor="start">Do sparse pilots help with more layers and speed?</text>
+<circle cx="58" cy="3772" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="58" y="3777" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="80" y="3777" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">How much real data must be added to simulated data?</text>
+<circle cx="58" cy="3804" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="58" y="3809" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="80" y="3809" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Can AI correct an amplifier it has never seen?</text>
+<circle cx="58" cy="3836" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="58" y="3841" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="80" y="3841" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">How few samples fix positioning in a new layout?</text>
+<circle cx="58" cy="3868" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="58" y="3873" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="80" y="3873" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Which signal should trigger fallback?</text>
+<circle cx="523" cy="3740" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="523" y="3745" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+<text x="545" y="3745" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">When does AI energy saving cost more than it saves?</text>
+<circle cx="523" cy="3772" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="523" y="3777" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">7</text>
+<text x="545" y="3777" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Can app conflicts be found before users notice?</text>
+<circle cx="523" cy="3804" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="523" y="3809" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">8</text>
+<text x="545" y="3809" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Can a simple AI scheduler match the fair standard one?</text>
+<circle cx="523" cy="3836" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="523" y="3841" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">9</text>
+<text x="545" y="3841" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Do jamming detectors work in a new network?</text>
+<circle cx="523" cy="3868" r="12" fill="#12305c" stroke="none" stroke-width="0"/>
+<text x="523" y="3873" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">10</text>
+<text x="545" y="3873" font-size="15" fill="#16243a" font-weight="400" text-anchor="start">Do secure beams hold when the eavesdropper adapts?</text>
+<rect x="46" y="3888" width="908" height="26" rx="6" fill="#dce9f9"/>
+<text x="58" y="3906" font-size="14" fill="#12305c" font-weight="700" text-anchor="start">Start with question 1: it needs only simulation and has a clear non-AI baseline.</text>
+<text x="30" y="3950" font-size="14" fill="#4d5b70" font-weight="400" text-anchor="start">Independent research summary, not a 3GPP, ITU-R or vendor publication. Sources and limits are in README.md.</text>
 </svg>
