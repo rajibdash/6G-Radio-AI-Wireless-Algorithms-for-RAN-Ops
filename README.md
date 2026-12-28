@@ -149,7 +149,7 @@ There are three ways to handle changing conditions: **generalize** (one model fo
 
 > **Evidence status: checked December 2026.** Each original "Quantitative Impact" line in Sections 3.1–3.3 has been replaced with evidence from a named source. [Section 3.8](#38-source-check-of-the-original-figures) lists every original figure with its verdict. The descriptions of architectures and mechanisms are from the original file; [Section 3.4](#34-what-the-whitepaper-supports) shows which ones the whitepaper supports.
 
-### 3.1 Physical Layer (Layer 1) — Sub-Millisecond Control Loops (< 1 ms)
+### <mark>3.1 Physical Layer (Layer 1) — Sub-Millisecond Control Loops (< 1 ms)</mark>
 Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7–15 GHz cm-wave)** with channel bandwidths up to **400 MHz** and **Giga-MIMO arrays (up to 1,024 antenna elements)**. Nokia describes the same bandwidth and array size as a 6G direction, not a deployed product [S28]:
 
 1. **Neural Receivers & Joint Demappers**
@@ -174,7 +174,7 @@ Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7�
 
 ---
 
-### 3.2 Radio Resource Management & MAC Layer (Layer 2) — Millisecond Loops (1 ms – 10 ms)
+### <mark>3.2 Radio Resource Management & MAC Layer (Layer 2) — Millisecond Loops (1 ms – 10 ms)</mark>
 
 1. **Spatial-Temporal Beam Management & Blockage Prediction**
    * **Architectures:** Transformer/Self-Attention models and Spatio-Temporal Graph Convolutional Networks (ST-GCNs).
@@ -197,7 +197,7 @@ Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7�
 
 ---
 
-### 3.3 RAN Control, Orchestration & Lifecycle (Layer 3 / RIC / SMO) — Near-RT (10 ms – 1 s) & Non-RT (> 1 s)
+### <mark>3.3 RAN Control, Orchestration & Lifecycle (Layer 3 / RIC / SMO) — Near-RT (10 ms – 1 s) & Non-RT (> 1 s)</mark>
 
 1. **Predictive Mobility & NTN/Terrestrial Handover**
    * **Architectures:** Spatio-Temporal Transformers and Graph Attention Networks (GATs) deployed as Near-RT RIC xApps.
