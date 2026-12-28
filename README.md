@@ -319,7 +319,9 @@ Every figure that was marked [BASE] in Sections 1, 3, 5 and 6 was searched for i
 
 ### <mark>3.9 Algorithms needed for a 6G RAN</mark>
 
-A 6G RAN still needs a complete set of conventional algorithms. The system must work without AI [S43], and every AI method needs a baseline to beat and a fallback. 3GPP mostly specifies signals, data and procedures. For AI in the RAN, RAN3 states that the design of algorithms and models is left to the implementation [UPD p.39], so this is where independent research has the most freedom.
+A 6G RAN still needs a complete set of conventional RRM or Scheduler algorithms. The system must work without AI [S43], and every AI method needs a baseline to beat and a fallback. 
+3GPP mostly specifies signals, data and procedures. For AI in the RAN, RAN3 states that the design of algorithms and models is left to the implementation [UPD p.39], 
+so this is where independent research has the most freedom.
 
 The "conventional" columns below are general engineering knowledge [GEN]. The status columns show the position in December 2026.
 
