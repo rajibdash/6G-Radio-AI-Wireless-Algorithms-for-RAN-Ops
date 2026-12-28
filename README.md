@@ -109,7 +109,7 @@ Each generation has been associated with a new physical-layer capability [PDF p.
 | LTE | OFDM, MIMO, wider bandwidths |
 | 5G NR | Advanced MIMO, new frequency ranges |
 | 5G-Advanced | Start of the journey towards an AI air interface |
-| 6G | Joint communication and sensing, new frequency ranges, and possibly an AI air interface |
+| 6G | Joint communication and sensing, new frequency ranges, and <mark>possibly an AI air interface</mark> |
 
 ### 2.2 One-sided and two-sided models
 
