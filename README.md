@@ -4,7 +4,7 @@
 
 **Main source documents:**
 
-1. Mårten Sundberg, Ericsson Research, *"6G – The first generation with an AI air interface?"*, SweWIN, 2025-10-13 ([PDF in this repository](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>)). One vendor's view, with its own results.
+1. Mårten Sundberg, Ericsson Research, *"6G – The first generation with an AI air interface?"*, SweWIN, 2025-10-13 ([PDF in this repository](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>), [original at KTH](https://www.kth.se/polopoly_fs/1.1431034.1760445658!/Will%206G%20be%20the%20first%20generation%20with%20an%20AI%20air%20interface%20%28SweWIN%2C%202025-10-13%29.pdf)). One vendor's view, with its own results.
 2. AI-RAN Alliance, Working Group 1, *"TG#1: State-of-the-Art AI/ML Applications for Improvements in RAN Performance"* ([PDF in this repository](<AI-RAN-WG1-AI-for-RAN-Whitepaper (3).pdf>), file dated January 2026). A survey of published research.
 3. Aayush Bhatnagar, Jio Platforms, *"The 3GPP 6G RAN Update"*, December 2026 ([PDF in this repository](<6G RAN Update 2026.pdf>)). One author's summary of the 3GPP study, item by item, with the standing of each.
 
@@ -16,7 +16,7 @@
 - **No endorsement:** this is not an official publication of Ericsson, the AI-RAN Alliance, Jio Platforms, 3GPP, ITU-R or any other organization named here, and none of them has reviewed or endorsed it.
 - **Accuracy:** the content may contain errors or go out of date. Many figures come from simulations, vendor statements or summaries by others, and 6G standardization is still in progress. Check the original source before citing or relying on any figure. Tags in square brackets, such as [S1] or [UPD p.14], point to the sources in [Section 10](#10-references).
 - **Unsourced content:** [GEN] marks general engineering knowledge to confirm before citing, and [BASE] marks original content with no source found, which should not be cited.
-- **Rights:** the source documents, quoted figures, product names and trademarks belong to their respective owners.
+- **Rights:** the source documents, quoted figures, product names and trademarks belong to their respective owners. The MIT license of this repository does not cover the PDF documents in it.
 
 ### Table Of Contents
 
@@ -910,7 +910,7 @@ Check licenses and current versions before committing to one.
 
 | Tag | Source | Note |
 |---|---|---|
-| **[PDF]** | [Ericsson talk, SweWIN 2025](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>) | Read in full, including charts |
+| **[PDF]** | [Ericsson talk, SweWIN 2025](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>) | Read in full, including charts. Published by KTH on the [workshop page](https://www.kth.se/swewin/events/workshop-on-ai-and-communication-systems-1.1430956) |
 | **[WP]** | [AI-RAN Alliance WG1 whitepaper](<AI-RAN-WG1-AI-for-RAN-Whitepaper (3).pdf>) | Main text (pages 4–58) read in full; the individual papers it cites were not opened |
 | **[UPD]** | [Jio Platforms, The 3GPP 6G RAN Update](<6G RAN Update 2026.pdf>), December 2026 | Text read in full; a secondary summary, so check the 3GPP reports it cites |
 
