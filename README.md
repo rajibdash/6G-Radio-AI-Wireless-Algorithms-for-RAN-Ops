@@ -361,7 +361,7 @@ The "conventional" columns below are general engineering knowledge [GEN]. The st
 
 #### Six algorithms worth implementing first
 
-These are good starting points because they are simple to test, widely used as baselines, and have a published improved version. The steps are standard textbook forms [GEN] unless a source is given.
+These are good starting points because they are simple to test and widely used as baselines, and several have a published improved version. The steps are standard textbook forms [GEN] unless a source is given.
 
 **1. Outer-loop link adaptation (OLLA).** It corrects the reported SINR so that the block error rate settles at a target.
 
