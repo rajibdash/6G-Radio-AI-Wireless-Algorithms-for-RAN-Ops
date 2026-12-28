@@ -6,14 +6,15 @@
 
 1. Mårten Sundberg, Ericsson Research, *"6G – The first generation with an AI air interface?"*, SweWIN, 2025-10-13 ([PDF in this repository](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>)). One vendor's view, with its own results.
 2. AI-RAN Alliance, Working Group 1, *"TG#1: State-of-the-Art AI/ML Applications for Improvements in RAN Performance"* ([PDF in this repository](<AI-RAN-WG1-AI-for-RAN-Whitepaper (3).pdf>), file dated January 2026). A survey of published research.
+3. Aayush Bhatnagar, Jio Platforms, *"The 3GPP 6G RAN Update"*, December 2026 ([PDF in this repository](<6G RAN Update 2026.pdf>)). One author's summary of the 3GPP study, item by item, with the standing of each.
 
-**Last updated:** 2026-12-27
+**Last updated:** 2026-12-28
 
 ### Disclaimer
 
 - **Purpose:** these are independent research notes for study and investigation. They are not a standard, a product specification, or engineering, legal or investment advice.
-- **No endorsement:** this is not an official publication of Ericsson, the AI-RAN Alliance, 3GPP, ITU-R or any other organization named here, and none of them has reviewed or endorsed it.
-- **Accuracy:** the content may contain errors or go out of date. Many figures come from simulations, vendor statements or summaries by others, and 6G standardization is still in progress. Check the original source before citing or relying on any figure. Tags in square brackets, such as [S1], point to the sources in [Section 10](#10-references).
+- **No endorsement:** this is not an official publication of Ericsson, the AI-RAN Alliance, Jio Platforms, 3GPP, ITU-R or any other organization named here, and none of them has reviewed or endorsed it.
+- **Accuracy:** the content may contain errors or go out of date. Many figures come from simulations, vendor statements or summaries by others, and 6G standardization is still in progress. Check the original source before citing or relying on any figure. Tags in square brackets, such as [S1] or [UPD p.14], point to the sources in [Section 10](#10-references).
 - **Unsourced content:** [GEN] marks general engineering knowledge to confirm before citing, and [BASE] marks original content with no source found, which should not be cited.
 - **Rights:** the source documents, quoted figures, product names and trademarks belong to their respective owners.
 
@@ -164,7 +165,7 @@ Operating on upper mid-band **FR3 (7.1–24 GHz, specifically 6–8.4 GHz and 7�
 3. **Learned Waveforms & Geometric/Probabilistic Constellation Shaping**
    * **Architectures:** End-to-End Autoencoders (e.g., DeepSig/NVIDIA learned air interface implementations) trained with differentiable channel models and online fine-tuning.
    * **Mechanism:** Replaces standard rectangular Quadrature Amplitude Modulation (QAM) and fixed CP-OFDM/OTFS parameters with custom, hardware-aware constellations tailored to site-specific phase noise, clipping, and FR3/sub-THz propagation physics.
-   * **Sourced evidence:** For sub-THz links with phase noise, a learned constellation gained **0.3 dB** over 64-QAM, with 0.3 dB lower PAPR [S18]. Also learning the pulse-shaping filter gave **up to 2.5 dB** under strong phase noise [S19].
+   * **Sourced evidence:** For sub-THz links with phase noise, a learned constellation gained **0.3 dB** over 64-QAM, with 0.3 dB lower PAPR [S18]. Also learning the pulse-shaping filter gave **up to 2.5 dB** under strong phase noise [S19]. For 6G, RAN1 reached no consensus on any constellation-shaping scheme [UPD p.15].
 
 4. **AI-Enhanced Positioning & ISAC (Integrated Sensing and Communication)**
    * **Architectures:** Multimodal Deep Neural Networks (fusing RF Channel Impulse Response [CIR] delay-Doppler profiles with radar reflections).
@@ -316,6 +317,122 @@ Every figure that was marked [BASE] in Sections 1, 3, 5 and 6 was searched for i
 | 100 bit/s/Hz, 1,000 km/h | 🟡 | A 2019 paper that calls its own table speculative [S30] |
 | 10 Gbit/s per user, 100x energy efficiency | 🟡 | Listed as 6G expectations in a 2023 survey [S40]; a second survey also cites 1–10 Gbit/s per user as typical [S32]. Not formal requirements |
 
+### 3.9 Algorithms needed for a 6G RAN
+
+A 6G RAN still needs a complete set of conventional algorithms. The system must work without AI [S43], and every AI method needs a baseline to beat and a fallback. 3GPP mostly specifies signals, data and procedures. For AI in the RAN, RAN3 states that the design of algorithms and models is left to the implementation [UPD p.39], so this is where independent research has the most freedom.
+
+The "conventional" columns below are general engineering knowledge [GEN]. The status columns show the position in December 2026.
+
+#### Radio algorithms (Layer 1)
+
+| Function | Conventional algorithm | AI candidate | 6G status |
+|---|---|---|---|
+| **Data channel coding** | LDPC with layered min-sum decoding | Learned decoder scaling [GEN] | LDPC agreed, with a third base graph for the highest rates; its structure is open [UPD p.14–15] |
+| **Control channel coding** | Polar codes with successive-cancellation list decoding | – | Polar agreed above 11 bits; short codes are open [UPD p.14–15] |
+| **Waveform and peak power** | CP-OFDM; DFT-s-OFDM with spectrum shaping | Learned waveform | Both waveforms agreed [UPD p.13–14] |
+| **Modulation** | QAM with soft demapping | Learned constellations | Up to 1024QAM downlink. **No consensus on any constellation shaping** [UPD p.14–15] |
+| **Channel estimation and detection** | LMMSE estimation; MMSE-IRC or reduced maximum-likelihood detection | Neural receiver with fewer pilots | Under study [UPD p.22] |
+| **Amplifier distortion** | Digital pre-distortion; polynomial post-distortion | AI post-distortion at the base station | Under study in RAN4 [UPD p.45] |
+| **CSI acquisition** | Codebook search at the UE; SRS with channel reciprocity | CSI compression and prediction | Implicit reports agreed; 128, 256 or 512 ports open [UPD p.18] |
+| **MU-MIMO precoding** | Regularized zero-forcing; WMMSE | Unfolded WMMSE [S45] | Multi-user MIMO from one site agreed; 8, 12 or 16 layers per UE open [UPD p.17] |
+| **Near-field channel estimation** | Polar-domain sparse recovery [S48] | Learned estimators | Up to 2,304 antenna elements in the study scenarios [UPD p.17] |
+| **Beam management** | Beam sweeping, then refinement | Beam prediction | Sweeping agreed; prediction under study [UPD p.17–18] |
+| **Multi-site cooperation** | Dynamic clustering with scalable MMSE combining [S50] | Learned clustering and power control | Several schemes under study [UPD p.17] |
+| **Initial access** | Correlation-based detection of sync signals and preambles | Beam prediction during access | 4-step access agreed; sync period of 20–160 ms open [UPD p.16] |
+| **Sub-band full duplex** | Self-interference cancellation; cross-link interference measurement | – | Semi-static operation agreed at the base station [UPD p.20] |
+| **Sensing** | Delay-Doppler periodogram with CFAR detection; MUSIC for finer resolution [S49] | Learned detection and clutter removal | Starts from CP-OFDM; reference signals open [UPD p.22–23] |
+| **Satellite links** | Time and Doppler pre-compensation from satellite position data | – | Agreed with GNSS; methods without GNSS are open [UPD p.24] |
+
+#### Resource and network algorithms (Layers 2–3 and RAN operations)
+
+| Function | Conventional algorithm | AI candidate | 6G status |
+|---|---|---|---|
+| **Link adaptation** | Outer-loop link adaptation (OLLA) | Reinforcement learning [S47] | RAN4 is studying a reference outer loop for tests [UPD p.45] |
+| **Scheduling** | Proportional fair, with priority and delay weights | Reinforcement learning [S51] | Dynamic and configured grants agreed; UEs can report expected bursts [UPD p.33] |
+| **Retransmission** | HARQ with soft combining | – | Asynchronous and adaptive in both directions [UPD p.19] |
+| **Uplink power control** | Fractional path-loss compensation with closed-loop correction | Path-loss prediction | A candidate use case in RAN1 [S35] |
+| **5G/6G spectrum sharing** | Joint scheduling on aligned resource blocks | Traffic prediction | Sharing agreed; some control-channel details open [UPD p.11–12] |
+| **Handover** | Measurement events with hysteresis and time-to-trigger | Prediction of cell quality, beam quality and events | RAN2 has confirmed four prediction use cases [UPD p.27] |
+| **Load balancing** | Threshold-based handover offsets | Load prediction | Outputs agreed: predicted load and handover strategy [UPD p.39] |
+| **Energy saving** | Rule-based cell and carrier switch-off | Traffic prediction and learned control | Outputs agreed: cell activation and handover strategy [UPD p.39] |
+| **UE energy saving** | Discontinuous reception with a wake-up signal | – | Wake-up signal agreed for paging [UPD p.20–21] |
+| **Network slicing** | Priority or quota-based resource shares | Safe reinforcement learning [S52] | Specified for AI in Release 19 (Section 5.1) |
+| **AI life cycle** | Threshold monitoring and fallback | Drift detection | Five functions agreed, including monitoring and fallback [UPD p.30] |
+
+#### Six algorithms worth implementing first
+
+These are good starting points because they are simple to test, widely used as baselines, and have a published improved version. The steps are standard textbook forms [GEN] unless a source is given.
+
+**1. Outer-loop link adaptation (OLLA).** It corrects the reported SINR so that the block error rate settles at a target.
+
+```text
+effective SINR = reported SINR + offset
+on ACK:   offset = offset + step_up
+on NACK:  offset = offset - step_down
+with step_up = step_down x target / (1 - target)
+```
+
+- **Weakness:** one fixed step size suits no speed perfectly: small steps react slowly, large steps are unstable.
+- **Published improvement:** SALAD infers the SINR from ACK/NACK feedback and gave up to **15%** more throughput than several OLLA versions on a 5G testbed [S46]. A reinforcement-learning policy gave about **10%** more, and about **20%** at high mobility, in 5G benchmarks [S47].
+
+**2. Proportional fair scheduling.** It balances total throughput against fairness.
+
+```text
+for each resource block: serve the user with the highest
+    achievable rate now / average rate so far
+then update every user's average rate
+```
+
+- **Weakness:** it ignores delay deadlines and future traffic.
+- **Published improvement:** Nokia's learned schedulers beat their rule-based rivals in 5G system simulations, with the clearest gains for cell-edge users under bursty traffic [S51].
+
+**3. WMMSE precoding.** It searches for beams that maximize the weighted sum rate of several users.
+
+```text
+start from any beams within the power limit, then repeat:
+  1. compute each user's best receive filter
+  2. set each user's weight from its remaining error
+  3. update all beams for those filters and weights, within the power limit
+```
+
+- **Weakness:** the matrix operations in every round are costly, and it finds only a local optimum.
+- **Published improvement:** deep unfolding turns a fixed number of rounds into trainable layers. In most simulated settings it matched or beat WMMSE with the same number of rounds, at lower cost [S45].
+
+**4. OFDM sensing.** It turns the communication signal into a radar.
+
+```text
+1. divide the received symbols by the known transmitted symbols
+2. inverse FFT over subcarriers -> delay  -> distance
+3. FFT over OFDM symbols        -> Doppler -> speed
+4. CFAR threshold               -> list of detected objects
+```
+
+- **Quick check:** distance resolution is c / (2 x bandwidth), so 400 MHz separates objects about **0.4 m** apart. This is resolution, not accuracy. The 6G minimum is 2 m horizontal accuracy indoors, with 95% detection and 5% false alarms [S31].
+- **Trade-off:** MUSIC resolves closer objects but needs a good estimate of how many there are [S49].
+
+**5. Near-field channel estimation.** Very large arrays see curved wavefronts, so a beam depends on distance as well as angle.
+
+- **When it matters:** inside the Rayleigh distance, 2 x (array size)² / wavelength. A 1 m array at 7 GHz gives about **47 m**.
+- **Method:** build a dictionary over angle *and* distance, then pick the few strongest paths one by one with orthogonal matching pursuit. Angle-only methods lose accuracy here [S48].
+
+**6. Safety layer for learned control.** It lets a learned policy act only within safe limits.
+
+```text
+1. the policy proposes an action
+2. a cost model predicts whether it breaks a limit (such as delay)
+3. if it does, use the nearest safe action
+4. if monitoring shows repeated failures, return to the rule-based method
+```
+
+- **Published result:** SafeSlice, which uses steps 1–3 for network slicing, reported up to **93%** fewer instantaneous delay violations than its baselines [S52]. Step 4 is an addition based on the 3GPP fallback principle [UPD p.30].
+
+#### Where to focus
+
+- **Safest to build on:** algorithms for agreed items, such as LDPC and polar decoding, CP-OFDM reception, multi-user precoding, link adaptation and scheduling. A late 3GPP decision is unlikely to undo this work.
+- **Most open for research:** sparse-pilot receivers, CSI compression, beam prediction and sensing signals. RAN1's choices are due in **March 2027** [UPD p.49–50].
+- **Highest risk for 6G Release 21:** learned constellations, since RAN1 found no consensus on shaping.
+- **Link to the plan:** algorithms 1, 2 and 6 fit questions 5 and 8 in [Section 8.2](#82-candidate-research-questions).
+
 ---
 
 ## 4. Evidence by Use Case
@@ -442,7 +559,7 @@ Paper keys refer to the whitepaper's reference list (pages 64–99). Cite the or
   * **`FS_6G_RAN_Scen_Req` (first RP-243327, latest RP-251395; completed June 2026 [S33]):** Master RAN study defining 6G deployment scenarios (dense urban FR3, extreme rural NTN) and KPIs aligned with IMT-2030.
   * **`TR 38.914`:** *Study on 6G Scenarios and Requirements*, the output of the study item above. It holds the deployment scenarios and the KPI minimums listed in [Section 1.2](#12-what-6g-is-required-to-do-kpi-minimums) [S2]. *(Corrected: an earlier version of this file described it as a channel-model report.)*
   * **`TR 38.901`:** The channel-model report. Its Release 19 update validated and extended the models for **7–24 GHz**, adding for example a suburban macro scenario [S3].
-  * **`FS_6G_Radio` (first RP-251881, latest RP-261559; due June 2027):** Studies the 6G radio: OFDM-based waveforms with 5G as the benchmark, modulation, channel coding, MIMO, duplexing, initial access, sensing and AI/ML. The 6G system must also be able to work without AI/ML [S33, S43]. *(Corrected: an earlier version named OTFS and filtered OFDM as candidates. The study description and RAN1's collected agreements do not mention OTFS.)*
+  * **`FS_6G_Radio` (first RP-251881, latest RP-261559; RAN1 part due March 2027, the rest June 2027 [UPD p.5]):** Studies the 6G radio: OFDM-based waveforms with 5G as the benchmark, modulation, channel coding, MIMO, duplexing, initial access, sensing and AI/ML. The 6G system must also be able to work without AI/ML [S33, S43]. *(Corrected: an earlier version named OTFS and filtered OFDM as candidates. The study description and RAN1's collected agreements do not mention OTFS.)*
 
 ### 5.3 Release 21 (First Normative 6G Specifications — 2027–Early 2029)
 * Expected to turn the Release 20 6G studies into normative Stage 1–3 specifications. The scope is not settled, but both AI/ML and sensing (ISAC) are part of those studies [S43].
@@ -457,6 +574,8 @@ Paper keys refer to the whitepaper's reference list (pages 64–99). Cite the or
 | August 2025 | 6G air-interface work begins | [PDF p.7] |
 | June 2026 | Release 21 schedule and the TR 38.914 study approved | [S4] |
 | March 2027 | Release 21 package approval and Stage 1 freeze | [S4] |
+| March 2027 | RAN1 6G study ends; first 6G radio work item up for approval | [UPD p.5] |
+| June 2027 | RAN2, RAN3 and RAN4 6G studies end | [UPD p.5] |
 | June 2028 | Stage 2 freeze | [S4] |
 | December 2028 | Stage 3 (functional) freeze | [S4] |
 | March 2029 | ASN.1/OpenAPI freeze: specifications ready to implement | [S4] |
@@ -469,7 +588,7 @@ Dates after December 2026 are plans.
 - **Sparse DMRS:** several companies submitted proposals to RAN1 #125 supporting it for 6G [S7]. As of December 2026, RAN1 is still collecting results for AI-based DMRS reduction in both uplink and downlink, separately from the basic DMRS design [S34].
 - **One-sided models:** RAN4 has identified no general interoperability issue so far, and handles interoperability and monitoring per use case [S6].
 - **Why two-sided models are hard:** the trained model itself defines the air interface, unlike a traditional written specification, and its parts sit in products from different companies [WP p.18].
-- **6G AI use cases:** no final list exists yet. The study is 73% complete (88% in RAN1), is due in June 2027, and still lists "study the details of identified AI/ML use cases" as open [S34]. Section 5.6 shows the candidates.
+- **6G AI use cases:** no final list exists yet. The study is 73% complete (88% in RAN1) and still lists "study the details of identified AI/ML use cases" as open [S34]. RAN1 is due to select the Release 21 use cases in **March 2027** [UPD p.50]. Section 5.6 shows the candidates.
 
 ### 5.6 Candidate 6G AI use cases (December 2026)
 
@@ -498,7 +617,7 @@ These are under **study**, not selected. RAN1 grouped its proposals into 17 cate
 **Other working groups:**
 
 - **RAN2:** first priority is predicting measurements and measurement events for mobility. Radio link failure and timing advance prediction come second [S36].
-- **RAN3:** network energy saving and mobility optimization, among other candidates [S36].
+- **RAN3:** energy saving, mobility and load balancing now have agreed outputs. Carrier aggregation is a fourth, still open [UPD p.39].
 - **RAN4:** digital post-distortion at the network first, then pre-distortion at the UE; and measurement prediction for radio resource management [S36]. For SRS power-imbalance compensation, RAN4 found the gain "not well justified" and agreed to drop it unless a better case was shown [S34]. The outcome was not found.
 
 **What this means for research:** early company interest is highest in reducing CSI-RS and DMRS overhead. In March 2026 several companies also asked to give two-sided models lower priority [S36], which supports starting with one-sided models.
@@ -690,7 +809,7 @@ Check licenses and current versions before committing to one.
 **Still open**
 
 1. The five figures marked ⚪ in Section 3.8. Two searches found nothing, so do not cite them.
-2. The 6G AI use-case selection. Check again when the 6G Radio study ends, planned for June 2027.
+2. The 6G AI use-case selection. RAN1 is due to decide in March 2027 [UPD p.50]; the other groups finish in June 2027.
 
 ---
 
@@ -722,6 +841,9 @@ Check licenses and current versions before committing to one.
 | **WMMSE** | Weighted minimum mean square error: a strong but costly precoding algorithm |
 | **XL-MIMO** | Extremely large-scale MIMO, with users in the near field |
 | **UE** | User equipment, such as a phone |
+| **CFAR** | Constant false alarm rate: a detection threshold that adapts to the surrounding noise |
+| **OLLA** | Outer-loop link adaptation: corrects the chosen data rate from ACK/NACK feedback |
+| **SBFD** | Sub-band full duplex: the base station sends and receives at once in different parts of a carrier |
 
 ---
 
@@ -733,6 +855,7 @@ Check licenses and current versions before committing to one.
 |---|---|---|
 | **[PDF]** | [Ericsson talk, SweWIN 2025](<Will 6G be the first generation with an AI air interface (SweWIN, 2025-10-13).pdf>) | Read in full, including charts |
 | **[WP]** | [AI-RAN Alliance WG1 whitepaper](<AI-RAN-WG1-AI-for-RAN-Whitepaper (3).pdf>) | Main text (pages 4–58) read in full; the individual papers it cites were not opened |
+| **[UPD]** | [Jio Platforms, The 3GPP 6G RAN Update](<6G RAN Update 2026.pdf>), December 2026 | Text read in full; a secondary summary, so check the 3GPP reports it cites |
 
 ### External sources used in this file
 
@@ -782,6 +905,14 @@ Check licenses and current versions before committing to one.
 | **[S42]** | 3GPP work-item descriptions [RP-252930](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_109/Docs/RP-252930.zip), [RP-251245](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_108/Docs/RP-251245.zip), [RP-262948](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_114/Docs/RP-262948.zip), [RP-260773](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_111/Docs/RP-260773.zip) and study [RP-240323](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_103/Docs/RP-240323.zip) | Objectives read directly |
 | **[S43]** | [RP-261559, study description for 6G Radio](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_112/Docs/RP-261559.zip), June 2026 | Objectives read directly |
 | **[S44]** | [ITU-R Report M.2410-0, IMT-2020 minimum technical requirements](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2410-2017-PDF-E.pdf), 2017 | Requirements read directly |
+| **[S45]** | [Deep Unfolding of the Weighted MMSE Beamforming Algorithm](https://arxiv.org/abs/2006.08448), 2020 | Abstract and key passages read; simulation, single-antenna users |
+| **[S46]** | [SALAD: Self-Adaptive Link Adaptation](https://arxiv.org/abs/2510.05784), 2025 | Abstract and key passages read; 5G testbed in an anechoic chamber |
+| **[S47]** | [Generalization in Reinforcement Learning for Radio Access Networks](https://arxiv.org/abs/2507.06602), 2025 | Abstract read; 5G benchmarks |
+| **[S48]** | [Channel Estimation for Extremely Large-Scale MIMO: Far-Field or Near-Field?](https://arxiv.org/abs/2108.07581), 2021 | Abstract and key passages read; simulation |
+| **[S49]** | [A Tutorial on MIMO-OFDM ISAC](https://arxiv.org/abs/2504.19091), 2025 | Relevant passages read; tutorial |
+| **[S50]** | [Scalable Cell-Free Massive MIMO Systems](https://arxiv.org/abs/1908.03119), 2019 | Abstract and key passages read; simulation |
+| **[S51]** | [Generalizable Deep Reinforcement Learning for Cellular Schedulers](https://arxiv.org/abs/2411.08529), Nokia, 2024 | Abstract and key passages read; system simulation |
+| **[S52]** | [SafeSlice: SLA-Compliant O-RAN Slicing via Safe Deep Reinforcement Learning](https://arxiv.org/abs/2503.12753), 2025 | Abstract read; experiments include real VR gaming traffic |
 
 ### References listed in the Ericsson talk [PDF p.20]
 
