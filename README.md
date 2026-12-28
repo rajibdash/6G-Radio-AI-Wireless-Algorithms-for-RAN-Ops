@@ -113,7 +113,7 @@ Each generation has been associated with a new physical-layer capability [PDF p.
 
 ### 2.2 One-sided and two-sided models
 
-This distinction largely determines how hard a use case is to deploy.
+This distinction largely determines how hard a use case is to deploy. For the types of learning model and the RAN layer each is used in, see [Section 3.10](#310-learning-models-for-6g-ran-use-cases).
 
 | | One-sided | Two-sided |
 |---|---|---|
@@ -486,6 +486,157 @@ start from any beams within the power limit, then repeat:
 - **Highest risk for 6G Release 21:** learned constellations, since RAN1 found no consensus on shaping.
 - **Link to the plan:** algorithms 1, 2 and 6 fit questions 5 and 8 in [Section 8.2](#82-candidate-research-questions).
 - **Security:** attack detection that still works in a new network, and defenses for xApp models. Both suit independent work, and question 9 covers the first.
+
+### <mark>3.10 Learning models for 6G RAN use cases</mark>
+
+Sections 3.1–3.9 name many learning models inside single use cases. This section explains the models themselves: how they learn, what they are built from, and **in which RAN layer each one is used**.
+
+> **What "adopted" means here.** 3GPP specifies signaling, data and performance requirements. It does not say "use a transformer". RAN3 leaves algorithm and model design to the implementation [UPD p.39]. So a *use case* can be specified while the *model type* stays a research or vendor choice. Status labels: **Specified** (the use case is in a 3GPP release), **Study** (a 6G candidate), **Vendor choice** (runs inside a product, no standard needed), **Research** (papers only).
+
+#### RAN layers and where the models run
+
+The time limit of each layer decides which models are possible. Time scales are general engineering values [GEN]; the RIC range is confirmed in [S74].
+
+| RAN layer | Runs in | Time limit | Data the model sees | Models mostly used | Status |
+|---|---|---|---|---|---|
+| **RF and front end** | Radio unit, UE | Below one symbol to one slot | I/Q samples, amplifier output | Small neural networks for distortion | Study (post-distortion); otherwise vendor choice |
+| **Layer 1: PHY** | Distributed unit (DU), UE | Within a slot, 1 ms or less | Resource grid, pilots, CSI, beam power | CNN, transformer, autoencoder, recurrent network, deep unfolding | Specified for beams, positioning and CSI prediction; Study for the rest |
+| **Layer 2: MAC** | DU | Every slot, about 0.1–1 ms | Channel quality, buffers, ACK/NACK, delay | Deep reinforcement learning, graph network, transformer | Vendor choice |
+| **Upper Layer 2: RLC, PDCP, SDAP** | DU (RLC), central unit (PDCP, SDAP) | Milliseconds | Queue length, delay, retransmissions | Few found (see the gap note below) | Research |
+| **Layer 3: RRC** | Central unit (CU), UE | Tens of milliseconds and more | Measurement reports, cell load, signaling messages | LSTM, transformer, time-series models | Specified in part; 6G prediction cases confirmed by RAN2 |
+| **Near-real-time RIC** (O-RAN) | xApp | 10 ms – 1 s | KPIs per UE, cell and slice | Reinforcement learning, graph network, small classifiers | Research and vendor products |
+| **Non-real-time RIC and management** (O-RAN, OAM) | rApp, SMO | Above 1 s | Traffic history, alarms, configuration | Forecasting, federated learning, tree models, LLMs | RAN3 outputs agreed for energy, mobility and load; models are a vendor choice |
+
+The RIC is an O-RAN element beside the 3GPP protocol layers, not a layer itself.
+
+#### How the models learn
+
+| Learning method | How it works | RAN use and layer | Main weakness |
+|---|---|---|---|
+| **Supervised** | Minimize the error against a known answer, such as the squared error between true and estimated channel | Receivers, channel estimation, beam prediction, positioning (L1); load prediction (L3) | Needs labels. The true channel is hard to know outside simulation |
+| **Unsupervised, objective as the loss** | Use the network goal itself, such as negative sum rate, as the loss | Precoding and power control (L1/L2) | Needs a goal that can be differentiated |
+| **Self-supervised** | Hide part of the data and predict it, then reuse the learned features | Channel foundation models (L1) | Large, varied datasets and long training |
+| **Reinforcement learning (RL)** | An agent sees a state, takes an action and receives a reward; it maximizes long-term reward | Scheduling and link adaptation (L2); steering, slicing and sleep control (RIC) | Trial and error can harm live users |
+| **Offline RL** | Learn only from logged data, with no live trial and error | Scheduling (L2); traffic steering (RIC) | Depends critically on which policy produced the logs [S70] |
+| **Multi-agent RL** | Many agents, such as cells, learn together | Power control, spectrum sharing (L2/RIC) | Each agent's environment keeps changing |
+| **Federated** | Sites train locally and share only model updates | CSI prediction (L1); anomaly detection (management) | Sites have different data; updates can be poisoned (Section 3.9) |
+| **Split** | Early layers run at one node, later layers at another | Two-sided CSI (L1); training across both RICs | Frequent transfers of data and gradients are costly [S73] |
+| **Transfer and fine-tuning** | Start from a trained model and adapt it with a little local data | Site-specific receivers [S66], positioning (L1) | Needs safe local data collection |
+| **Meta-learning** | Train across many tasks so that a new one needs few samples | Demodulation from few pilots [S77]; channel prediction in a new environment [S78] (L1) | Heavy training; shown in simulation |
+| **Continual** | Keep learning without forgetting old conditions | Attack detection (management) [WP p.46] | Hard to validate a model that keeps changing |
+
+#### What the models are built from
+
+| Network type | Why it fits radio data | RAN use and layer | Cost or limit |
+|---|---|---|---|
+| **MLP** (fully connected) | General mapping from inputs to outputs | Power control (L2), xApp classifiers | Scales poorly as users increase [WP p.20] |
+| **CNN, ResNet** | The time-frequency grid behaves like an image with local patterns | Neural receivers, channel estimation (L1), spectrum sensing | Sees only a limited area at a time [WP p.18] |
+| **RNN, LSTM, GRU** | Keeps a memory of past values | CSI prediction (L1), traffic forecasting (management) | Errors build up over long predictions [WP p.18] |
+| **Transformer** | Attention links distant antennas, subcarriers and time steps | CSI feedback, precoding (L1), scheduling (L2) | Cost grows with the square of the sequence length [S72] |
+| **State-space (Mamba)** | Selective memory with cost that grows linearly | CSI prediction (L1) | New; simulation results only [S71, S72] |
+| **Graph network** | Cells, users and links form a graph of any size | Power control (L2), conflict detection (RIC), root-cause analysis | Needs a correct and current graph [GEN] |
+| **Autoencoder** | Encoder compresses, decoder rebuilds | CSI compression (L1), anomaly detection (management) | Two-sided use needs vendor cooperation |
+| **Deep unfolding** | Each step of a known algorithm becomes a trainable layer | WMMSE precoding (L1) [S45] | Limited to problems with a good iterative algorithm |
+| **Diffusion, GAN** | Learn the distribution of real channels | Channel estimation (L1), synthetic training data | Many steps per estimate make diffusion slow |
+| **Wireless foundation model** | One pretrained model serves many tasks | Beam prediction, line-of-sight detection (L1) [S69] | Size, and proof on real networks |
+| **LLM** | Reads text, logs and operator intent | Signaling-attack detection (RIC), intent handling and scheduler design (management) | Too slow for Layers 1 and 2 |
+| **Trees, clustering, SVM** | Simple, fast and easy to explain | Fault prediction, user grouping, spectrum sensing | Weak on raw radio signals [GEN] |
+| **Spiking network** | Neurons act only when the input changes | Low-power receivers (L1) [WP p.9] | Early prototypes |
+
+#### Layer 1 (PHY): estimation and compression
+
+Layer 1 problems have clear inputs and outputs, so supervised learning dominates. The hard limit is time: the result is needed within the slot.
+
+**Neural receiver.** The input is the received resource grid after the FFT, and the output is a log-likelihood ratio for every coded bit, which goes to the normal LDPC decoder. DeepRx does this with a ResNet-style CNN [WP p.8]. Training usually minimizes the cross-entropy between predicted and sent bits [GEN]. One 5G-compliant multi-user design runs in **under 1 ms** on a data-center GPU. Shrinking it to meet that limit cost **less than 0.7 dB** against the larger version, and it handles changing modulation without retraining [S66]. A lighter option replaces only the demapper, at much lower complexity [WP p.9]. *Runs in: DU (uplink) or UE (downlink). Status: Study.*
+
+**Channel estimation.** Two approaches compete:
+
+- *One-pass models.* A CNN treats the pilot estimates as a low-resolution, noisy image and restores the full grid [WP p.14]. It is fast, but tied to its training channels.
+- *Generative models.* A diffusion or score-based model learns what real channels look like, then refines an estimate step by step to match the received pilots. One study reported up to **5 dB** gain over supervised models and robust results on channels it was not trained on [S67]. Another halved the pilots, but needed about **4–10 ms** per estimate [S68]. That is still too slow for a slot of 1 ms or less.
+
+*Runs in: DU or UE. Status: AI receivers with fewer pilots are under Study; generative estimators are Research.*
+
+**CSI compression.** The UE's encoder turns the channel matrix into a short codeword, and the base station's decoder rebuilds it. CsiNet used CNNs. Later designs use attention because it links distant antennas and subcarriers. A mixed design keeps a small CNN in the UE and puts the transformer in the base station, which suits the UE's limited power [WP p.16]. *Runs in: UE and DU together (two-sided). Status: Release 20 work, core part due March 2027 [S33].*
+
+**CSI prediction.** Channel reports are out of date by the time they are used. Recurrent networks were the first choice for this time series. Transformers followed, because recurrent networks pass errors forward [WP p.17–18]. State-space models are the newest option: one used about **half the parameters** of its baselines [S71]. A hybrid was **9–12%** more accurate and **2.9x faster** than LLM-based predictors [S72]. *Runs in: UE or DU. Status: Specified in Release 19 for prediction over time.*
+
+**Beam management.** The model measures a small set of beams (Set B) and predicts the best beam in a larger set (Set A), either now (spatial) or later (temporal) [WP p.25]. CNNs suit the spatial case, LSTMs and transformers the temporal case, and RL can follow a route using a radio map [WP p.23–25]. *Runs in: UE or DU; measured in L1 and used by the L2 scheduler. Status: Specified in Release 19; extensions under Study.*
+
+**Precoding.** Transformers work well here because reordering the users simply reorders the beams, and they cope with different numbers of users [WP p.20]. Deep unfolding keeps the WMMSE structure but replaces its costly matrix steps with simpler, trainable ones [S45]. A precoding foundation model came close to WMMSE with **8x less complexity**, without site-specific training [WP p.22]. *Runs in: DU. Status: Vendor choice.*
+
+**Positioning and sensing.** CNNs and transformers map channel responses to a position, or to intermediate values such as arrival time [WP p.53–54]. Sensing work uses CNNs, end-to-end autoencoders and RL for joint beam design [WP p.51–52]. *Runs in: UE, base station or the location function in the core network. Status: positioning Specified in Release 19; AI for sensing is Research.*
+
+#### Layer 2 (MAC): decisions in every slot
+
+Layer 2 chooses *who* gets *which* resources at *what* rate. There is rarely a known right answer, so reinforcement learning dominates.
+
+**Scheduling as an RL problem:**
+
+```text
+state   = channel quality, buffer size, delay and past average rate of each user
+action  = which user gets each resource block (or which algorithm to apply)
+reward  = throughput + fairness - penalty for late packets
+policy  = neural network that maps state -> action in one fast pass
+```
+
+- **DQN and double DQN** fit discrete choices. The number of user and band combinations explodes, so *action branching* gives each sub-band its own output [WP p.27].
+- **DDPG** fits continuous actions and has been used for multi-user pairing and precoder choice [WP p.27].
+- **PPO** has been used for uplink traffic with strict deadlines [WP p.26].
+- **SAC** with nearest-neighbor search (SMART) came very close to optimal proportional fair, with over **10x less computation** in medium-sized networks [WP p.27].
+- **Transformers** let one scheduler handle a changing number of users [WP p.26].
+- **Imitation learning** first copies a proportional fair scheduler, which avoids harmful random choices early on [WP p.26].
+- **Offline RL** learns from logs. Mixing logs from several poor policies still gave a near-optimal scheduler in simulation [S70].
+
+**Link adaptation** uses RL to correct the reported channel quality from ACK/NACK feedback (Section 3.9) [S47].
+
+**Power control** shows how much the learning method matters. In distributed MIMO, supervised models did *worse* than the baseline under shadow fading and mobility. Unsupervised models trained directly on the network goal matched it without labels [WP p.36]. Graph networks also scale to many links [WP p.33].
+
+*Runs in: DU. Status: Vendor choice. 3GPP does not specify the scheduler, so a new one needs no standard change if it uses existing signaling [GEN].*
+
+> **Research gap: RLC, PDCP and SDAP.** The technical chapters of the whitepaper (p.8–56) never mention these protocols. One O-RAN prototype uses their counters as model *inputs* [S74]. Learned control *inside* them, such as buffer control, packet duplication or reordering timers, looks little studied, but I did not search for it systematically.
+
+#### Layer 3 (RRC): prediction for mobility and load
+
+**Handover prediction.** The input is a history of signal strength for the serving and neighboring cells, sometimes with position. The output is future cell quality, a coming measurement event, or the best target cell and time. This is time-series forecasting, so LSTMs, transformers and similar models are used. One study reported nearly zero handover failures, in simulation [WP p.34]. RAN2 has confirmed four prediction use cases for 6G [UPD p.27], and RAN3 has agreed the outputs: target cell and handover time [UPD p.39]. *Runs in: UE for measurement prediction, CU for the decision. Status: 5G work item in Release 20 (Section 5.2); 6G Study.*
+
+**Load balancing and energy saving.** A forecast model predicts cell load, then a rule or RL policy chooses handovers or which cells to switch off. RAN3 has agreed the outputs, not the models [UPD p.39]. *Runs in: CU or management system; RAN3 has not yet decided where training and inference sit [UPD p.39].*
+
+**Signaling-attack detection.** LSTMs with attention and LLMs read RRC messages (Section 3.9 and below). *Status: Research.*
+
+#### Near-real-time RIC: control across cells (10 ms – 1 s)
+
+- **Traffic steering:** conservative Q-learning, an offline RL method, with a CNN gave up to **50%** better throughput and spectral efficiency, in ns-3 simulation [WP p.45].
+- **Slicing:** a PPO agent shares resources between slices [WP p.45]. Safe RL limits violations (Section 3.9) [S52].
+- **App conflicts:** graph networks find xApps that work against each other [WP p.48].
+- **Is it fast enough?** Small models are. Two xApp classifiers needed **1–25 microseconds** per decision and under **4 ms** end to end on a testbed, trained on synthetic data [S74].
+- **LLMs are borderline.** For attack detection, small LLMs averaged about **0.03 s** per message, inside the 1 s limit but slower than its 10 ms lower end, and some raised many false alarms. A reasoning model took **6.7 s** [S75].
+
+#### Non-real-time RIC and management (above 1 s)
+
+- **Traffic forecasting:** LSTMs predict load for sleep modes and slicing [WP p.42, p.45].
+- **Fault and anomaly detection:** random forests, autoencoders, GANs and graph networks [WP p.46–47].
+- **Training home for other layers:** large models can be trained here and sent down to the DU or near-real-time RIC. Split federated learning shares training between the two RICs but adds transfer cost [S73].
+- **LLM agents:** one proposal puts an LLM here to turn operator intent into policies, small language models in the near-real-time RIC, and physical-layer foundation models near the DU [S76]. It is a proof of concept. LLMs have also written scheduler code for testing on a 5G testbed [WP p.28].
+
+#### Choosing a model
+
+| If the problem has... | Start with | Compare against |
+|---|---|---|
+| A known right answer and a grid of data (L1) | CNN with supervised learning | LMMSE |
+| A good but slow iterative algorithm (L1/L2) | Deep unfolding | The same algorithm, same number of rounds |
+| A sequence to predict (L1/L3) | LSTM, then a transformer or state-space model | Kalman filter, or "last value stays the same" |
+| A goal but no labels (L1/L2) | Unsupervised training on the goal | WMMSE |
+| Decisions with delayed effects (L2/RIC) | Offline RL, then careful online tuning with a safety layer | Proportional fair or current rules |
+| A changing number of users or cells (L2/RIC) | Graph network or transformer | The same model with fixed size |
+| Little local data (any layer) | Fine-tuning, then meta-learning | Training from scratch |
+
+This table is general guidance [GEN], based on the evidence above.
+
+**Points to watch**
+
+- **Match the model to the layer's time limit first,** then compare accuracy.
+- **The figures come from separate studies** with different baselines, mostly in simulation. Do not compare them with each other.
+- **Link to the plan:** neural receivers fit question 1, fine-tuning question 4, monitoring question 5, graph networks question 7 and learned schedulers question 8 in [Section 8.2](#82-candidate-research-questions).
 
 ---
 
@@ -903,6 +1054,12 @@ Check licenses and current versions before committing to one.
 | **OLLA** | Outer-loop link adaptation: corrects the chosen data rate from ACK/NACK feedback |
 | **SBFD** | Sub-band full duplex: the base station sends and receives at once in different parts of a carrier |
 | **SA3** | 3GPP group for security and privacy |
+| **CNN / RNN / LSTM / GNN** | Convolutional / recurrent / long short-term memory / graph neural network |
+| **RL; DQN, DDPG, PPO, SAC** | Reinforcement learning, and four of its common algorithms |
+| **LLM** | Large language model |
+| **RRC / MAC / RLC / PDCP / SDAP** | RAN protocols: radio resource control (Layer 3); medium access, radio link, packet data convergence and service data adaptation (Layer 2) |
+| **DU / CU** | Distributed unit (Layer 1 and lower Layer 2) / central unit (upper Layer 2 and Layer 3) of a base station |
+| **SMO / OAM** | Service management and orchestration (O-RAN) / operations, administration and maintenance |
 
 ---
 
@@ -985,6 +1142,19 @@ Check licenses and current versions before committing to one.
 | **[S63]** | [A Survey on Artificial Noise for Physical Layer Security](https://arxiv.org/abs/2507.06500), 2025 | Abstract and key passages read; survey |
 | **[S64]** | [Deep Learning-based Physical-Layer Secret Key Generation for FDD Systems](https://arxiv.org/abs/2105.08364), 2021 | Abstract read; numerical results |
 | **[S65]** | [Channel-Aware Adversarial Attacks Against Wireless Signal Classifiers](https://arxiv.org/abs/2005.05321), 2020 | Abstract and key passages read; modulation classifiers |
+| **[S66]** | [Design of a Standard-Compliant Real-Time Neural Receiver for 5G NR](https://arxiv.org/abs/2409.02912), 2024 | Abstract read; NVIDIA A100 GPU |
+| **[S67]** | [MIMO Channel Estimation using Score-Based Generative Models](https://arxiv.org/abs/2204.07122), 2022 | Abstract read; simulation |
+| **[S68]** | [Generative Diffusion Models for High Dimensional Channel Estimation](https://arxiv.org/abs/2408.10501), 2024 | Abstract and latency table read; simulation |
+| **[S69]** | [Large Wireless Model (LWM): A Foundation Model for Wireless Channels](https://arxiv.org/abs/2411.08872), 2024 | Abstract and beam-prediction passages read; simulated channels |
+| **[S70]** | [Offline Reinforcement Learning for Wireless Network Optimization with Mixture Datasets](https://arxiv.org/abs/2311.11423), 2023 | Abstract and key passages read; simulation |
+| **[S71]** | [CPMamba: Selective State Space Models for MIMO Channel Prediction](https://arxiv.org/abs/2512.16315), 2025 | Abstract read; simulation |
+| **[S72]** | [MambaCSP: Hybrid-Attention State Space Models for Channel State Prediction](https://arxiv.org/abs/2604.21957), 2026 | Abstract read; simulation |
+| **[S73]** | [Communication and Computation Efficient Split Federated Learning in O-RAN](https://arxiv.org/abs/2508.02534), 2025 | Abstract read; numerical results |
+| **[S74]** | [Enabling Real-Time AI in O-RAN: AI Inside a Near-RT RIC xApp](https://arxiv.org/abs/2607.01583), 2026 | Abstract read; live testbed, synthetic training data |
+| **[S75]** | [LLM based Extendable O-RAN Compliant Blind DoS Detection](https://arxiv.org/abs/2510.06530), 2025 | Abstract and latency passages read |
+| **[S76]** | [Toward Autonomous O-RAN: A Multi-Scale Agentic AI Framework](https://arxiv.org/abs/2602.14117), 2026 | Abstract read; proposal with a proof of concept |
+| **[S77]** | [Learning to Demodulate from Few Pilots via Offline and Online Meta-Learning](https://arxiv.org/abs/1908.09049), 2019 | Abstract read; numerical results |
+| **[S78]** | [Massive MIMO Channel Prediction Via Meta-Learning and Deep Denoising](https://arxiv.org/abs/2210.08770), 2022 | Abstract read; numerical results |
 
 ### References listed in the Ericsson talk [PDF p.20]
 
