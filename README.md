@@ -1,5 +1,9 @@
 # 6G Radio AI Wireless Algorithms for RAN Operations: Research Reference
 
+[![Poster of this file: a drawing of where AI works in the network, from devices to the cloud; diagrams of how an AI feature runs and falls back, and of one-sided and two-sided models; charts of 6G minimums against 5G and of how 28 AI claims held up; security; timeline to 2030; and research steps. Details are in the sections below.](images/6g-ai-ran-overview.svg)](images/6g-ai-ran-overview.svg)
+
+*Overview of this file. Select the image to open it at full size.*
+
 **Scope:** Investigation notes on AI in the 6G (IMT-2030) Radio Access Network: algorithms, evidence, standardization, compute, and a plan for independent research.
 
 **Main source documents:**
