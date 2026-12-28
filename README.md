@@ -331,7 +331,7 @@ The "conventional" columns below are general engineering knowledge [GEN]. The st
 |---|---|---|---|
 | **Data channel coding** | LDPC with layered min-sum decoding | Learned decoder scaling [GEN] | LDPC agreed, with a third base graph for the highest rates; its structure is open [UPD p.14–15] |
 | **Control channel coding** | Polar codes with successive-cancellation list decoding | – | Polar agreed above 11 bits; short codes are open [UPD p.14–15] |
-| **Waveform and peak power** | CP-OFDM; DFT-s-OFDM with spectrum shaping | Learned waveform | Both waveforms agreed [UPD p.13–14] |
+| **Waveform and peak power** | CP-OFDM, DFT-s-OFDM with spectrum shaping | Learned waveform | Both waveforms agreed [UPD p.13–14] |
 | **Modulation** | QAM with soft demapping | Learned constellations | Up to 1024QAM downlink. **No consensus on any constellation shaping** [UPD p.14–15] |
 | **Channel estimation and detection** | LMMSE estimation; MMSE-IRC or reduced maximum-likelihood detection | Neural receiver with fewer pilots | Under study [UPD p.22] |
 | **Amplifier distortion** | Digital pre-distortion; polynomial post-distortion | AI post-distortion at the base station | Under study in RAN4 [UPD p.45] |
@@ -406,7 +406,7 @@ Security needs four kinds of algorithm: standard cryptography, AI that detects a
 
 These methods add to cryptography and do not replace it [GEN].
 
-**What this means for research**
+**What this means for research?**
 
 - **Test outside the training network.** Detection rates above come from different data and cannot be compared with each other. The jamming study shows how far a learned detector can fall in new conditions [S54].
 - **Test against stronger attacks than the defense was designed for.** A black-box attack, made without inside knowledge of the model, still worked against distillation [S59].
