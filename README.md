@@ -317,7 +317,7 @@ Every figure that was marked [BASE] in Sections 1, 3, 5 and 6 was searched for i
 | 100 bit/s/Hz, 1,000 km/h | 🟡 | A 2019 paper that calls its own table speculative [S30] |
 | 10 Gbit/s per user, 100x energy efficiency | 🟡 | Listed as 6G expectations in a 2023 survey [S40]; a second survey also cites 1–10 Gbit/s per user as typical [S32]. Not formal requirements |
 
-### 3.9 Algorithms needed for a 6G RAN
+### <mark>3.9 Algorithms needed for a 6G RAN</mark>
 
 A 6G RAN still needs a complete set of conventional algorithms. The system must work without AI [S43], and every AI method needs a baseline to beat and a fallback. 3GPP mostly specifies signals, data and procedures. For AI in the RAN, RAN3 states that the design of algorithms and models is left to the implementation [UPD p.39], so this is where independent research has the most freedom.
 
