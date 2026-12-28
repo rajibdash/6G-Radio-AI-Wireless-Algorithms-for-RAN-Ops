@@ -359,6 +359,57 @@ The "conventional" columns below are general engineering knowledge [GEN]. The st
 | **Network slicing** | Priority or quota-based resource shares | Safe reinforcement learning [S52] | Specified for AI in Release 19 (Section 5.1) |
 | **AI life cycle** | Threshold monitoring and fallback | Drift detection | Five functions agreed, including monitoring and fallback [UPD p.30] |
 
+#### Security algorithms
+
+Security needs four kinds of algorithm: standard cryptography, AI that detects attacks, protection for the AI itself, and methods that use the radio channel. The first is being standardized. The other three are mostly research. [Section 7.3](#73-security-of-ai-in-the-ran) covers the threats.
+
+**Standard protection of the radio link**
+
+| Function | Algorithm | 6G status |
+|---|---|---|
+| **Encryption and integrity** | Authenticated encryption, which does both in one operation | Protection applies to control and user data [UPD p.32–33] |
+| **256-bit algorithms** | AES, SNOW 5G and ZUC | Interim: AES and SNOW 5G mandatory to support, ZUC optional [S53] |
+| **128-bit algorithms** | AES, SNOW 3G and ZUC | Interim: kept for the radio link with the same split; open for core-network signaling [S53] |
+| **Integrity code length** (256-bit algorithms) | Fixed length for each traffic type | Interim: 64 bits for signaling, 32 bits for user data [S53] |
+| **Layer 2 control messages** | Integrity protection, or recovery without cryptography | Open: no consensus on how serious the risk is [S53] |
+
+**AI that detects attacks**
+
+| Threat | Conventional method | AI method | Reported result |
+|---|---|---|---|
+| **Jamming, seen in the radio signal** | Energy or correlation threshold | Deep network on the 5G synchronization signal | 96.4% detection of weak jamming [S55] |
+| **Jamming, seen in network counters** | Statistical change detection | Classifiers and sequence models | On the hardest test, learned models found 29–47% of jamming; a statistical method found 96%, with more false alarms overall [S54] |
+| **False base station, seen by the network** | Rules on cell identity | Anomaly detection on signal-strength reports | 75–95% of false positions found at 0.5% false positives, in LTE simulation [S56] |
+| **False base station, seen by the phone** | Heuristic rules | LSTM with attention on signaling traces | 96% accuracy, about 3% false positives [S57] |
+| **Signaling attacks** | Rules and rate limits | Cross-layer deep learning | Over 85% accuracy [WP p.57] |
+| **Fronthaul timing attacks** | Rule-based checks | Transformer and CNN | Over 97.5% accuracy [WP p.48] |
+
+**Protecting the AI itself**
+
+| Threat | Defense | What is known |
+|---|---|---|
+| **Changed inputs to an xApp** | Distillation: a second model learns softened outputs of the first | Attacks cut a classifier's accuracy by up to 100%; the defended model reached up to 98.3% [S58]. **A later attack still worked against distillation and adversarial training** [S59] |
+| **Interfering signals aimed at a model** | Randomized smoothing: add noise so that small changes cannot flip the result | Gives a provable guarantee for small changes. Adding a spectral filter improved it in simulation [S60]. Attacks that ignored the channel failed [S65] |
+| **Poisoned updates in federated learning** | Replace the average of the updates with a median or trimmed mean | Proven error bounds when only a limited share of participants is malicious [S61] |
+| **Bad inputs to a learned controller** | Autoencoder that filters inputs | Up to 70% fewer wrong decisions [WP p.57] |
+| **Any undetected failure** | Safety layer and fallback (algorithm 6 below) | Limits the damage but does not detect the attack [GEN] |
+
+**Physical-layer security**
+
+| Function | Method | Main limit |
+|---|---|---|
+| **Transmitter fingerprinting** | Deep network identifies a device from its hardware imperfections | Over 99% accuracy on the same day, but lower on another day, in Wi-Fi tests [S62] |
+| **Secure beamforming** | Send artificial noise where the intended receiver cannot hear it | Needs good channel knowledge of the intended receiver [S63] |
+| **Keys from the channel** | Both ends derive a key from the same channel | Needs uplink and downlink to match. A neural network can map between bands in FDD, shown numerically [S64] |
+
+These methods add to cryptography and do not replace it [GEN].
+
+**What this means for research**
+
+- **Test outside the training network.** Detection rates above come from different data and cannot be compared with each other. The jamming study shows how far a learned detector can fall in new conditions [S54].
+- **Test against an attacker who knows the defense.** The distillation result shows why [S58, S59].
+- **There is a standards gap.** 3GPP's security study has 11 areas, including UE AI agents, the data framework and sensing. None is dedicated to attacks on AI models in the RAN [S53].
+
 #### Six algorithms worth implementing first
 
 These are good starting points because they are simple to test and widely used as baselines, and several have a published improved version. The steps are standard textbook forms [GEN] unless a source is given.
@@ -432,6 +483,7 @@ start from any beams within the power limit, then repeat:
 - **Most open for research:** sparse-pilot receivers, CSI compression, beam prediction and sensing signals. RAN1's choices are due in **March 2027** [UPD p.49–50].
 - **Highest risk for 6G Release 21:** learned constellations, since RAN1 found no consensus on shaping.
 - **Link to the plan:** algorithms 1, 2 and 6 fit questions 5 and 8 in [Section 8.2](#82-candidate-research-questions).
+- **Security:** attack detection that still works in a new network, and defenses for xApp models. Both suit independent work, and question 9 covers the first.
 
 ---
 
@@ -702,6 +754,8 @@ The talk lists these for the road ahead [PDF p.17]:
 - **Misconfiguration is also a security risk.** Conflicting xApps or rApps can disrupt service without any attacker [WP p.57–58].
 - **Reported defenses:** autoencoders that filter inputs to a reinforcement-learning controller cut wrong decisions by up to 70%. A deep-learning detector for radio-control-layer attacks reached over 85% accuracy [WP p.57].
 - **Fronthaul timing:** a machine-learning monitor detected spoofing and replay attacks on the timing protocol with over 97.5% accuracy [WP p.48].
+- **Defenses can be broken.** A later attack still worked against two common defenses for xApp and rApp models [S59].
+- **Algorithms:** the methods for each threat are in [Section 3.9](#39-algorithms-needed-for-a-6g-ran), under "Security algorithms".
 
 ---
 
@@ -768,6 +822,7 @@ Yellow diamonds are decision points. A negative result still counts: it goes to 
 | 6 | When does AI energy saving use more energy than it saves? | Net energy at 0% and up to 30% load | Rule-based sleep | Medium |
 | 7 | How reliably can conflicts between xApps be found before they affect users? | Precision, recall, service impact | Rule-based conflict checks | Medium; needs a RIC simulator or testbed |
 | 8 | Can a low-complexity AI scheduler match proportional fair for changing user numbers? | Throughput, fairness, run time | Proportional fair | Medium |
+| 9 | Does a learned jamming detector still work in a network it was not trained on? | Recall, false alarms per day | Statistical change detection [S54] | Medium; use simulated or shielded signals only |
 
 **Suggested start: question 1.** It is one-sided, needs only simulation, has a clear baseline, and the talk gives a reference result. Question 5 is the best fit if your main interest is RAN operations, since every AI feature needs monitoring. Questions 7 and 8 address gaps described in the whitepaper [WP p.28, p.48].
 
@@ -810,6 +865,7 @@ Check licenses and current versions before committing to one.
 
 1. The five figures marked ⚪ in Section 3.8. Two searches found nothing, so do not cite them.
 2. The 6G AI use-case selection. RAN1 is due to decide in March 2027 [UPD p.50]; the other groups finish in June 2027.
+3. The 6G security algorithms. The choices in Section 3.9 are interim agreements in a draft study (V0.8.0, December 2026) and may change [S53].
 
 ---
 
@@ -844,6 +900,7 @@ Check licenses and current versions before committing to one.
 | **CFAR** | Constant false alarm rate: a detection threshold that adapts to the surrounding noise |
 | **OLLA** | Outer-loop link adaptation: corrects the chosen data rate from ACK/NACK feedback |
 | **SBFD** | Sub-band full duplex: the base station sends and receives at once in different parts of a carrier |
+| **SA3** | 3GPP group for security and privacy |
 
 ---
 
@@ -913,6 +970,19 @@ Check licenses and current versions before committing to one.
 | **[S50]** | [Scalable Cell-Free Massive MIMO Systems](https://arxiv.org/abs/1908.03119), 2019 | Abstract and key passages read; simulation |
 | **[S51]** | [Generalizable Deep Reinforcement Learning for Cellular Schedulers](https://arxiv.org/abs/2411.08529), Nokia, 2024 | Abstract and key passages read; system simulation |
 | **[S52]** | [SafeSlice: SLA-Compliant O-RAN Slicing via Safe Deep Reinforcement Learning](https://arxiv.org/abs/2503.12753), 2025 | Abstract read; experiments include real VR gaming traffic |
+| **[S53]** | [3GPP TR 33.801-01 V0.8.0, Study on Security for the 6G System](https://www.3gpp.org/ftp/Specs/archive/33_series/33.801-01/33801-01-080.zip), December 2026 | Relevant clauses read; a draft with interim agreements. SA3 reported the same progress to RAN in [RP-262311](https://www.3gpp.org/ftp/tsg_ran/TSG_RAN/TSGR_114/Docs/RP-262311.zip) |
+| **[S54]** | [O-RAN-Native Jamming Detection Under Network Heterogeneity](https://arxiv.org/abs/2610.20816), 2026 | Abstract and result passages read; about 25 hours of 5G testbed data |
+| **[S55]** | [DT-DDNN: A Physical Layer Security Attack Detector in 5G RF Domain](https://arxiv.org/abs/2403.02645), 2024 | Abstract read; signal-to-jamming ratio of 15–30 dB, also checked on testbed signals |
+| **[S56]** | [Machine Learning on RSRP-based Features for False Base Station Detection](https://arxiv.org/abs/2207.10999), 2022 | Abstract read; ns-3 LTE simulation with 12 cells |
+| **[S57]** | [Gotta Detect 'Em All: Fake Base Station and Multi-Step Attack Detection](https://arxiv.org/abs/2401.04958), 2024 | Abstract read; also tested as a mobile app |
+| **[S58]** | [System-level Analysis of Adversarial Attacks and Defenses in O-RAN](https://arxiv.org/abs/2402.06846), 2024 | Abstract read; over-the-air LTE/5G testbed |
+| **[S59]** | [Black-Box Evasion Attacks on Data-Driven Open RAN Apps](https://arxiv.org/abs/2510.18160), 2025 | Abstract and defense passages read; testbed and emulation |
+| **[S60]** | [Filtered Randomized Smoothing for Robust Modulation Classification](https://arxiv.org/abs/2410.06339), 2024 | Abstract and key passages read; simulation |
+| **[S61]** | [Byzantine-Robust Distributed Learning](https://arxiv.org/abs/1803.01498), 2018 | Abstract read; general theory, not specific to RAN |
+| **[S62]** | [WiSig: A Large-Scale WiFi Signal Dataset for RF Fingerprinting](https://arxiv.org/abs/2112.15363), 2021 | Abstract and result passages read; Wi-Fi, not 5G |
+| **[S63]** | [A Survey on Artificial Noise for Physical Layer Security](https://arxiv.org/abs/2507.06500), 2025 | Abstract and key passages read; survey |
+| **[S64]** | [Deep Learning-based Physical-Layer Secret Key Generation for FDD Systems](https://arxiv.org/abs/2105.08364), 2021 | Abstract read; numerical results |
+| **[S65]** | [Channel-Aware Adversarial Attacks Against Wireless Signal Classifiers](https://arxiv.org/abs/2005.05321), 2020 | Abstract and key passages read; modulation classifiers |
 
 ### References listed in the Ericsson talk [PDF p.20]
 
