@@ -2,7 +2,7 @@
 
 *Overview of this file. Select the image to open it at full size, or [skip to the table of contents](#table-of-contents).*
 
-[![Poster of this file in five chapters. The network: where AI works, from devices to the cloud. The models: how AI features run, one-sided and two-sided models, and learning methods. The evidence: test results, 6G minimums against 5G, 28 checked claims, energy saving and operations. The road to 6G: timeline, releases, candidate AI uses, hardware, problems and fixes, and security. Your research: steps and ten open questions. Details are in the sections below.](images/6g-ai-ran-overview.svg)](images/6g-ai-ran-overview.svg)
+[![Poster of this file in five chapters. The network: where AI works, from devices to the cloud. The models: how AI features run, one-sided and two-sided models, and learning methods. The evidence: test results, 6G minimums against 5G, 28 checked claims, energy saving, operations, and 26 papers on radio hardware and waveforms. The road to 6G: timeline, releases, candidate AI uses, hardware, problems and fixes, and security. Your research: steps and ten open questions. Details are in the sections below.](images/6g-ai-ran-overview.svg)](images/6g-ai-ran-overview.svg)
 
 **Scope:** Investigation notes on AI in the 6G (IMT-2030) Radio Access Network: algorithms, evidence, standardization, compute, and a plan for independent research.
 
