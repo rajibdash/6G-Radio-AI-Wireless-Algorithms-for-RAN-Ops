@@ -694,7 +694,7 @@ This table is general guidance [GEN], based on the evidence above.
 - **The figures come from separate studies** with different baselines, mostly in simulation. Do not compare them with each other.
 - **Link to the plan:** neural receivers fit question 1, fine-tuning question 4, monitoring question 5, graph networks question 7 and learned schedulers question 8 in [Section 8.2](#82-candidate-research-questions).
 
-### 3.11 RF and waveform research papers for 6G radio
+### <mark>3.11 RF and waveform research papers for 6G radio</mark>
 
 This section reviews **26 papers** on RF design and waveforms: what each one tries to solve, what it found, and what it means for the downlink, the uplink and the scheduler. It is a selection from arXiv and web searches in December 2026, not a complete list.
 
